@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import OrbitSimulation from "./OrbitSimulation.jsx";
 import AgentRunDemo from "./AgentRunDemo.jsx";
-import { site, projects, posts, workHistory, recognition, routeMeta } from "./content.js";
+import { site, projects, posts, workHistory, recognition, programs, routeMeta } from "./content.js";
 import { Brand, CompanyText } from "./Brand.jsx";
 
 const emptyWriterContent = { posts: [], deletedSlugs: [], updatedAt: null };
@@ -291,7 +291,7 @@ function Home() {
           </a>
         </div>
         {posts
-          .filter((p) => ["text-diffusion-hindi", "osiris-camera-ingest"].includes(p.slug))
+          .filter((p) => ["building-vivacity", "orca-agents-that-act"].includes(p.slug))
           .map((post) => (
             <a className="note-row" href={`/writing/${post.slug}`} key={post.slug}>
               <span>{post.title}</span>
@@ -346,7 +346,7 @@ function Vivacity() {
     <>
       <PageHeader
         title={<Brand name="vivacity">Vivacity</Brand>}
-        meta="Co-founder & CTO / 2026 to present"
+        meta="Co-founder & CTO / Jul 2026 to present"
       >
         <p>
           <CompanyText>
@@ -357,38 +357,37 @@ function Vivacity() {
       </PageHeader>
       <div className="page-links">
         <External href={site.vivacity}>Visit Vivacity</External>
-        <a href="#agent-run">
-          Run the example <Arrow />
-        </a>
-        <a href="#traction">
-          Early traction <Arrow />
-        </a>
+        <a href="#agent-run">Run the example <Arrow /></a>
+        <a href="#traction">Early traction <Arrow /></a>
       </div>
       <article className="article-body">
         <section>
-          <h2>Experiments for industrial robotics</h2>
+          <h2>It started with a robot-arm failure</h2>
           <p>
             <CompanyText>
-              An agent can investigate why a robot fails, change conditions
-              such as payload or friction, run alternative movements in
-              simulation, and compare predictions with measurements from
-              hardware. We’re building this with Aditya Bhatia and Pavitra
-              Kushwaha.
+              At IIT Kanpur, researchers were spending weeks turning papers into
+              experiments. We built a rough internal tool that helped diagnose a
+              robot-arm failure the lab had already spent a week debugging.
+              Researchers began using it every day. That was the signal.
             </CompanyText>
           </p>
           <p>
             <CompanyText>
-              The beta preserves experiment state so a team can compare runs
-              without rebuilding the setup each time. Our next step is more
-              autonomous failure investigation, validated against physical
-              hardware.
+              We started Vivacity on July 10. The working beta lets a robotics
+              team change conditions such as mass or friction, test hundreds of
+              movements, and preserve the world and results instead of rebuilding
+              the experiment each time.
             </CompanyText>
           </p>
+        </section>
+        <section>
+          <h2>Built together before Vivacity</h2>
           <p>
             <CompanyText>
-              The starting point is practical: a robot task, variables the team
-              can change, and a way to compare what the simulation predicted
-              with what the hardware did.
+              The three of us met through research and robotics: an HKU
+              fellowship and Battle of Robots in Russia. We stayed in touch,
+              later worked together at IIT Kanpur, and built ORCA before
+              starting Vivacity.
             </CompanyText>
           </p>
         </section>
@@ -401,14 +400,10 @@ function Vivacity() {
             </CompanyText>
           </p>
           <div className="contract-chain" aria-label="Runtime flow">
-            <span>World state</span>
-            <b aria-hidden="true">→</b>
-            <span>Action</span>
-            <b aria-hidden="true">→</b>
-            <span>Branches</span>
-            <b aria-hidden="true">→</b>
-            <span>Verify</span>
-            <b aria-hidden="true">→</b>
+            <span>World state</span><b aria-hidden="true">→</b>
+            <span>Action</span><b aria-hidden="true">→</b>
+            <span>Branches</span><b aria-hidden="true">→</b>
+            <span>Verify</span><b aria-hidden="true">→</b>
             <span>Commit</span>
           </div>
           <pre>
@@ -424,126 +419,68 @@ if report.passed:
     world.commit(branch)`}</code>
           </pre>
           <p className="caption">
-            <CompanyText>
-              Conceptual interface based on Vivacity’s public runtime contract.
-            </CompanyText>
+            Conceptual interface based on Vivacity’s company-reported workflow.
           </p>
         </section>
       </article>
       <article className="article-body">
         <section id="traction">
-          <h2>Early traction, built in the real world</h2>
-          <p className="work-role">Company-reported / current snapshot</p>
+          <h2>Early traction, without the theatre</h2>
+          <p className="work-role">Company-reported / November 2026</p>
+          <p>Vivacity has three paying customer teams.</p>
           <p>
-            Vivacity has three paying customers and two design partners working
-            with us as the product takes shape.
-          </p>
-          <p>
-            A separate pay-as-you-go experiment also generated paid use,
-            alongside a signed letter of intent. Revenue, payment amounts, and
-            the LOI counterparty remain private.
+            A separate pay-as-you-go experiment produced one-time paid use, and
+            the company has a signed letter of intent. Customer identities,
+            payment amounts, revenue, and the counterparty remain private.
           </p>
         </section>
       </article>
       <AgentRunDemo />
       <article className="article-body">
         <section>
-          <h2>State, observations, and rendering</h2>
+          <h2>What is running</h2>
           <p>
             <CompanyText>
-              A world state needs enough information to continue execution. In
-              the orbital example, that is position and velocity under a fixed
-              gravitational model. An observation reads some view of that state;
-              the diagram is one such view.
-            </CompanyText>
-          </p>
-          <p>
-            <CompanyText>
-              Keeping these concerns separate lets an agent inspect quantities
-              directly. A planning loop can compare energy or clearance without
-              rendering a frame. Rendering becomes useful when a person or a
-              vision model needs to see the result.
+              The backend is built in Python and FastAPI around structured world
+              states and actions, with Redis handling asynchronous jobs. SymPy
+              and SciPy support scientific computation where explicit equations
+              and numerical methods matter.
             </CompanyText>
           </p>
         </section>
         <section>
-          <h2>Routing an execution</h2>
+          <h2>The robotics stack</h2>
           <p>
             <CompanyText>
-              Vivacity’s public architecture puts a router behind the runtime
-              contract. Its backend families include exact physics, scientific
-              solvers, robotics simulators, learned world models, game engines,
-              and private domain backends.
-            </CompanyText>
-          </p>
-          <div className="backend-list">
-            <div>
-              <h3>Physics & scientific solvers</h3>
-              <p>
-                <CompanyText>
-                  Domains with explicit laws, numerical methods, and quantities
-                  that can be checked.
-                </CompanyText>
-              </p>
-            </div>
-            <div>
-              <h3>Robotics & interactive environments</h3>
-              <p>
-                <CompanyText>
-                  Contact, kinematics, sensors, geometry, and actions inside an
-                  environment.
-                </CompanyText>
-              </p>
-            </div>
-            <div>
-              <h3>Learned world models</h3>
-              <p>
-                <CompanyText>
-                  Predicted observations and transitions, with model uncertainty
-                  carried into the decision.
-                </CompanyText>
-              </p>
-            </div>
-          </div>
-          <p>
-            <CompanyText>
-              The design question is which execution semantics a branch needs:
-              what state the backend accepts, what an action means, and what
-              guarantees accompany its output.
+              MuJoCo runs the current robotics environments behind a simulator
+              abstraction, so an experiment can target different physics
+              backends and world models. We are extending the system toward
+              Isaac Sim and ROS 2 workflows.
             </CompanyText>
           </p>
         </section>
         <section>
-          <h2>Verification belongs in the loop</h2>
+          <h2>From instructions to experiments</h2>
           <p>
             <CompanyText>
-              Checks depend on the domain. The orbit above uses energy and
-              periapsis. Other environments need their own constraints, units,
-              tolerances, and failure conditions.
-            </CompanyText>
-          </p>
-          <p>
-            <CompanyText>
-              A fork keeps the original world available while an alternative is
-              evaluated. A failed branch can be discarded or revised. A passing
-              branch can become the new state. This makes the consequence of
-              each decision inspectable.
+              Our 12B-parameter Viva model translates natural-language
+              instructions into structured states and actions. OpenAI and
+              Anthropic models support agent reasoning and planning; PyTorch
+              and Hugging Face support the model work.
             </CompanyText>
           </p>
         </section>
         <section>
-          <h2>Working on the runtime</h2>
+          <h2>What comes next</h2>
           <p>
             <CompanyText>
-              The next product step is more autonomous investigation of robot
-              failures, with simulation results compared against physical
-              hardware.
+              We are moving toward autonomous failure investigation: an agent
+              forms a hypothesis, tests it in simulation, compares the
+              prediction with hardware, and decides what to try next. The longer
+              arc is autonomous scientific discovery.
             </CompanyText>
           </p>
-          <External
-            href={site.vivacityDemo}
-            className="text-link"
-          >
+          <External href={site.vivacityDemo} className="text-link">
             Open the public workspace
           </External>
         </section>
@@ -551,12 +488,10 @@ if report.passed:
           <h2>Technical context</h2>
           <p>
             <CompanyText>
-              Product description and interface:{" "}
-              <External href={site.vivacity}>Vivacity</External>.
-              The embedded model is an independent browser implementation of the
-              branching workflow. Backend categories describe the public
-              architecture, without asserting that each named provider is
-              integrated.
+              The product and architecture above are company-reported. The
+              browser example on this page is an independent, illustrative
+              implementation of the branching workflow, not a customer run or
+              the deployed Vivacity runtime.
             </CompanyText>
           </p>
         </aside>
@@ -656,12 +591,7 @@ function ProjectIndex() {
         </div>
       )}
       <aside className="earlier-projects">
-        <h2>Earlier experiments</h2>
-        <p>
-          <CompanyText>
-            D2AR and LumenSeed.
-          </CompanyText>
-        </p>
+        <h2>More work</h2>
         <External href={site.github}>More on GitHub</External>
       </aside>
     </>
@@ -693,12 +623,10 @@ function ProjectPage({ project: p }) {
             src={p.image}
             alt={p.alt}
             width="1080"
-            height={p.slug === "osiris" ? "608" : "810"}
+            height="810"
           />
           <figcaption>
-            {p.slug === "osiris"
-              ? "ARGUS interface capture from the project archive."
-              : "A combat robot from the build archive."}
+            A combat robot from the build archive.
           </figcaption>
         </figure>
       )}
@@ -759,32 +687,29 @@ function Research() {
       <PageHeader title="Research">
         <p>
           <CompanyText>
-            Language models, private computation, and environments that agents
+            Cryptography, diffusion architectures, and environments that agents
             can reason through.
           </CompanyText>
         </p>
       </PageHeader>
       <div className="research-affiliation">
         <Brand name="iitk">IIT Kanpur</Brand>
-        <span>Research Fellow</span>
+        <span>AI Researcher</span>
       </div>
       <article className="article-body">
         <section>
-          <h2>Discrete diffusion for language</h2>
+          <h2>Cryptography and diffusion architectures</h2>
           <p>
             <CompanyText>
-              My work explores discrete text diffusion and Hindi NLP, including
-              comparisons of SEDD and LLaDA-style models with autoregressive
-              language models.
+              From April to October 2026, I worked with faculty at IIT Kanpur on
+              systems across cryptography and diffusion architectures.
             </CompanyText>
           </p>
           <p>
             <CompanyText>
-              The questions start with representation: how Devanagari is
-              tokenized, how corruption changes a sequence, and how denoising
-              behavior shifts across languages. Comparing model families also
-              means accounting for sampling steps, tokenization, and inference
-              cost.
+              One concrete thread explored discrete text diffusion for Hindi:
+              how Devanagari tokenization changes the corruption process, and
+              what a fair comparison with autoregressive models needs to control.
             </CompanyText>
           </p>
           <a className="text-link" href="/writing/text-diffusion-hindi">
@@ -792,35 +717,28 @@ function Research() {
           </a>
         </section>
         <section>
-          <h2>MPC & cryptography</h2>
-          <p>
-            <CompanyText>
-              I’m a Research Fellow at IIT Kanpur, working on MPC and
-              cryptography under Prof. Adithya Vadapalli.
-            </CompanyText>
-          </p>
-          <p>
-            <CompanyText>
-              Secure multi-party computation studies how parties can compute a
-              joint function while controlling what is revealed about their
-              inputs. The interesting boundaries sit in the protocol, the threat
-              model, and the cost of communication.
-            </CompanyText>
-          </p>
-          <External href="https://www.iitk.ac.in/">IIT Kanpur</External>
-        </section>
-        <section>
           <h2>Simulation infrastructure</h2>
           <p>
             <CompanyText>
               At Vivacity, I work on the runtime connecting agents to executable
-              environments. State, branching, and domain-specific verification
-              are central to that work.
+              environments. The core problem is turning an instruction into a
+              state, an action, and an experiment whose result can be inspected.
             </CompanyText>
           </p>
           <a className="text-link" href="/vivacity">
             Inside Vivacity <Arrow />
           </a>
+        </section>
+        <section>
+          <h2>IIT Kanpur</h2>
+          <p>
+            <CompanyText>
+              This page records the scope of my research work; it does not claim
+              authorship of the papers below or a finished result beyond the
+              work described here.
+            </CompanyText>
+          </p>
+          <External href="https://www.iitk.ac.in/">IIT Kanpur</External>
         </section>
         <section className="reading-list">
           <h2>Papers behind the work</h2>
@@ -914,16 +832,22 @@ function Work() {
             Grant support is recognition and is separate from company revenue.
           </p>
         </section>
+        <section id="programs">
+          <h2>Programs & selections</h2>
+          {programs.map((item) => (
+            <p key={item.title}>
+              {item.title}: <CompanyText>{item.detail}</CompanyText>
+            </p>
+          ))}
+        </section>
       </article>
     </>
   );
 }
 function Writing({ activePosts }) {
-  const orderedPosts = [...activePosts].sort((a, b) => {
-    if (a.slug === "byteforge-execron-1") return -1;
-    if (b.slug === "byteforge-execron-1") return 1;
-    return 0;
-  });
+  const orderedPosts = [...activePosts].sort(
+    (a, b) => new Date(b.dateISO) - new Date(a.dateISO),
+  );
 
   return (
     <>

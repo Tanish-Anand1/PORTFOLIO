@@ -228,7 +228,7 @@ const EssayHome = ({ onResumeOpen, onOpenWriting }) => {
             <button type="button" className="studio-cta studio-cta-solid" onClick={onOpenWriting}>
               read writing
             </button>
-            <a className="studio-cta studio-cta-ghost" href="mailto:atanish920@gmail.com">
+            <a className="studio-cta studio-cta-ghost" href="mailto:tanish@tryvivacity.com">
               email me
             </a>
           </div>
@@ -302,7 +302,7 @@ const EssayHome = ({ onResumeOpen, onOpenWriting }) => {
             >
               linkedin
             </a>
-            <a href="mailto:atanish920@gmail.com">email</a>
+            <a href="mailto:tanish@tryvivacity.com">email</a>
           </div>
         </motion.section>
 
@@ -425,13 +425,13 @@ const EssayHome = ({ onResumeOpen, onOpenWriting }) => {
             <a className="studio-cta studio-cta-solid" href="https://cal.com/tanishanand" target="_blank" rel="noopener noreferrer">
               book a conversation
             </a>
-            <a className="studio-cta studio-contact-ghost" href="mailto:atanish920@gmail.com">
+            <a className="studio-cta studio-contact-ghost" href="mailto:tanish@tryvivacity.com">
               email me
             </a>
           </div>
           <p className="studio-contact-note">30 minutes. direct with founder.</p>
           <p className="studio-contact-line">
-            <a href="mailto:atanish920@gmail.com">atanish920@gmail.com</a>
+            <a href="mailto:tanish@tryvivacity.com">tanish@tryvivacity.com</a>
             <span aria-hidden="true">·</span>
             <a href="https://x.com/sullaxive" target="_blank" rel="noopener noreferrer">
               x @sullaxive

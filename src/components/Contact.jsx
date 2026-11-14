@@ -18,7 +18,7 @@ const Contact = ({ isRudraMode, theme }) => {
               © {new Date().getFullYear()} Tanish Anand // SECURE_STATION_ROOT
             </span>
             <div className="flex items-center gap-4 text-xs">
-              <a href="mailto:atanish920@gmail.com" className="hover:text-emerald-300 hover:underline">
+              <a href="mailto:tanish@tryvivacity.com" className="hover:text-emerald-300 hover:underline">
                 EMAIL
               </a>
               <a href="https://github.com/Tanish-Anand1" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300 hover:underline">
@@ -53,7 +53,7 @@ const Contact = ({ isRudraMode, theme }) => {
                 </div>
                 <div className="flex gap-6 font-serif text-lg text-[var(--foreground)]/70">
                   <a
-                    href="mailto:atanish920@gmail.com"
+                    href="mailto:tanish@tryvivacity.com"
                     className={`hover:underline transition-colors ${
                       theme === 'light' ? 'hover:text-indigo-600' : 'hover:text-indigo-400'
                     }`}

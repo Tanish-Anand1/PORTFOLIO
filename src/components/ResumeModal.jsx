@@ -89,7 +89,7 @@ const ResumeModal = ({ isOpen, onClose }) => {
               <h1 className="text-[22pt] font-bold tracking-tight m-0">TANISH ANAND</h1>
               <p className="text-[10.5pt] mt-1 mb-0">Engineer, Founder, Research Fellow</p>
               <p className="text-[10pt] mt-1.5 mb-0">
-                Kanpur, India · atanish920@gmail.com ·{' '}
+                Kanpur, India · tanish@tryvivacity.com ·{' '}
                 <a href="https://github.com/Tanish-Anand1" className="text-black underline">
               </h2>
               <p className="text-[10.5pt] m-0">

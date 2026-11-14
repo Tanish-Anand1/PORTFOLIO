@@ -2,7 +2,7 @@
 Name: Tanish Anand
 Role: Founder, engineer, and robot builder
 Site: https://tanishanand.com/
-Email: tanishanand@paxus.in
+Email: tanish@tryvivacity.com
 GitHub: https://github.com/Tanish-Anand1
 
 /* SITE */

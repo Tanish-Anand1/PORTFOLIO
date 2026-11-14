@@ -121,21 +121,28 @@ assert.ok(
   !vivacity.includes("vivacity-lab.glb"),
   "/vivacity: obsolete Blender asset reference",
 );
-assert.ok(vivacity.includes("Early traction, built in the real world"), "/vivacity: missing traction heading");
-assert.ok(vivacity.includes("three paying customers") && vivacity.includes("two design partners") && vivacity.includes("pay-as-you-go") && vivacity.includes("signed letter of intent"), "/vivacity: missing company-reported traction summary");
-assert.ok(!/YC application|id="playground"|Orbital dynamics workbench/i.test(vivacity), "/vivacity: removed naming or duplicate experiment remains");
+assert.ok(vivacity.includes("Early traction, without the theatre"), "/vivacity: missing traction heading");
+assert.ok(vivacity.includes("three paying customer teams") && vivacity.includes("pay-as-you-go") && vivacity.includes("signed letter of intent"), "/vivacity: missing company-reported traction summary");
+assert.ok(!/two design partners|YC application|id="playground"|Orbital dynamics workbench/i.test(vivacity), "/vivacity: unsupported or removed copy remains");
 assert.equal((vivacity.match(/id="agent-run"/g) || []).length, 1, "/vivacity: expected one inspectable product run");
 assert.ok(!/\$\s?\d|USD|monthly revenue|per month/i.test(vivacity), "/vivacity: a financial figure is public");
 assert.ok(!/Armatrix|investor brief/i.test(vivacity), "/vivacity: private counterparty or removed page copy remains");
 const experience = await readFile("dist/work.html", "utf8");
-for (const employer of ["Vivacity", "ProLearn", "IIT Kanpur", "ORCA", "CD Projekt Red", "ByteForge", "Anduril Industries", "Prixx Robotics"]) {
+for (const employer of ["Emergent Ventures", "Vivacity", "ProLearn", "IIT Kanpur", "ORCA", "CD Projekt Red", "ByteForge", "Anduril Industries", "Prixx Robotics"]) {
   assert.ok(experience.includes(employer), `/work: missing ${employer} from the timeline`);
 }
 assert.ok(experience.includes('id="recognition"'), "/work: missing recognition section");
+assert.ok(experience.includes('id="programs"'), "/work: missing programs and selections");
+for (const proof of ["AIBOOMI", "International Olympiad in Artificial Intelligence", "International Computer Science Olympiad", "Forge Residency", "Invention by NoveltyHQ", "Entrepreneurs First"]) {
+  assert.ok(experience.includes(proof), `/work: missing ${proof}`);
+}
 assert.ok(experience.includes('id="cd-projekt-red"') && experience.includes('id="anduril"'), "/work: missing direct links for the homepage role highlights");
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
 assert.ok(!sitemap.includes("/vivacity/brief"), "sitemap: removed brief route remains");
 assert.ok(!sitemap.includes("/work/emergent-ventures"), "sitemap: removed grant article remains");
+assert.ok(!sitemap.includes("/projects/osiris") && !sitemap.includes("/projects/physicsgpt") && !sitemap.includes("/projects/complianceguard") && !sitemap.includes("/projects/anti-sleep"), "sitemap: removed project remains");
+assert.ok(!sitemap.includes("/writing/bangalore-day-") && !sitemap.includes("/writing/osiris-camera-ingest"), "sitemap: removed writing remains");
+assert.equal((sitemap.match(/<lastmod>2026-11-14<\/lastmod>/g) || []).length, routeList.length, "sitemap: freshness dates are incomplete");
 for (const route of routeList) {
   assert.ok(sitemap.includes(`${site.url}${route === "/" ? "/" : route}`), `sitemap: missing ${route}`);
 }
@@ -154,11 +161,17 @@ for (const text of sourceTexts) {
   assert.ok(!/phone number|birth date|equity split|school plans|Armatrix/i.test(text), "public text file: private or removed detail remains");
 }
 const llmsProgress = sourceTexts[1].split("## Vivacity progress")[1]?.split("## Contact")[0] || "";
-assert.ok(llmsProgress.includes("three paying customers") && llmsProgress.includes("two design partners") && llmsProgress.includes("pay-as-you-go"), "llms.txt: missing traction summary");
+assert.ok(llmsProgress.includes("three paying customer teams") && llmsProgress.includes("pay-as-you-go"), "llms.txt: missing traction summary");
+assert.ok(!llmsProgress.includes("two design partners"), "llms.txt: unsupported design-partner claim remains");
 assert.ok(!/YC application|\$\s?\d|USD|monthly revenue|per month/i.test(llmsProgress), "llms.txt: removed naming or financial details are public");
 for (const [oldPath, target] of [
-  ["/projects/rudra", "/projects/osiris"],
-  ["/writing/rudra-camera-ingest", "/writing/osiris-camera-ingest"],
+  ["/projects/rudra", "/projects"],
+  ["/projects/osiris", "/projects"],
+  ["/projects/physicsgpt", "/projects"],
+  ["/writing/rudra-camera-ingest", "/writing"],
+  ["/writing/osiris-camera-ingest", "/writing"],
+  ["/writing/bangalore-day-1", "/writing/building-vivacity"],
+  ["/writing/byteforge-execron-1", "/writing/byteforge"],
 ]) {
   const response = await fetch(`${base}${oldPath}`, { redirect: "manual" });
   if ([301, 302, 307, 308].includes(response.status)) {

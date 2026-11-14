@@ -3,15 +3,14 @@ import { writingPosts } from "../content/writing.js";
 export const site = {
   name: "Tanish Anand",
   url: "https://tanishanand.com",
-  email: "tanishanand@paxus.in",
-  emailUrl: "mailto:tanishanand@paxus.in",
+  email: "tanish@tryvivacity.com",
+  emailUrl: "mailto:tanish@tryvivacity.com",
   booking: "https://cal.com/tanishanand",
   github: "https://github.com/Tanish-Anand1",
   twitter: "https://x.com/sullaxive",
   linkedin: "https://linkedin.com/in/tanish-anand24",
   vivacity: "https://tryvivacity.com/",
   vivacityDemo: "https://demo.tryvivacity.com/workspace",
-  argus: "https://osirisai.live",
   sameAs: [
     "https://github.com/Tanish-Anand1",
     "https://linkedin.com/in/tanish-anand24",
@@ -19,14 +18,13 @@ export const site = {
   ],
   metadataLinks: [
     "https://tanishanand.com/",
-    "mailto:tanishanand@paxus.in",
+    "mailto:tanish@tryvivacity.com",
     "https://github.com/Tanish-Anand1",
     "https://linkedin.com/in/tanish-anand24",
     "https://x.com/sullaxive",
     "https://cal.com/tanishanand",
     "https://tryvivacity.com/",
     "https://demo.tryvivacity.com/workspace",
-    "https://osirisai.live",
   ],
 };
 
@@ -97,57 +95,22 @@ export const projects = [
     ],
   },
   {
-    slug: "osiris",
-    title: "ARGUS",
-    category: "Systems",
-    year: "2026",
-    subtitle: "A world of signals, in one view.",
-    summary:
-      "A WebGL interface for flight, maritime, camera, seismic, and broadcast data.",
-    role: "Builder",
-    status: "Public project",
-    tech: ["TypeScript", "Next.js", "MapLibre GL", "WebGL"],
-    sections: [
-      {
-        title: "The ingest problem",
-        body: [
-          "ARGUS brings ADS-B flight data, AIS maritime positions, camera feeds, seismic events, and live broadcasts into a geographic interface. The work sits across data ingestion, stream handling, and GPU rendering.",
-          "Different feeds arrive at different rates. Video streams need reconnect logic and browser-compatible formats. Position packets need timestamps that remain meaningful when they are displayed beside a video observation.",
-        ],
-      },
-      {
-        title: "Keeping the renderer responsive",
-        body: [
-          "The camera-ingest work uses a worker to reconnect and remux incoming streams. Reusing typed arrays reduces allocation churn during continuous decoding. The map is rendered through WebGL, keeping geographic interaction separate from feed handling.",
-          "Feed availability depends on the upstream providers, which is basically the polite way of saying the internet can be a little dubass sometimes.",
-        ],
-      },
-    ],
-    relatedPost: "osiris-camera-ingest",
-  },
-  {
     slug: "airis",
     title: "AIRIS",
     category: "Hardware",
     year: "2026",
-    subtitle: "Firmware at the hardware boundary.",
+    subtitle: "Bare-metal flight-computer firmware.",
     summary:
-      "Bare-metal STM32F405 flight-computer firmware for a hybrid-rocket avionics project.",
-    role: "Firmware developer",
-    status: "Hardware build in progress",
-    tech: ["STM32F405", "Bare metal", "IMU", "Barometer", "DFU"],
+      "Bare-metal STM32F405 flight-computer firmware integrating onboard sensors for rocket avionics.",
+    role: "Builder",
+    status: "Project",
+    tech: ["STM32F405", "Bare metal", "Sensors", "Rocket avionics"],
     sections: [
       {
-        title: "Avionics",
+        title: "The hardware boundary",
         body: [
-          "I wrote the flight-computer firmware for AIRIS on an STM32F405, including IMU and barometer driver integration. The image was flashed and checked through DFU. The hardware build remains in progress.",
-          "This work is at the boundary between sensor measurements and the software that consumes them. Device configuration, sampling, and interpreting measurements belong to the firmware layer.",
-        ],
-      },
-      {
-        title: "Current state",
-        body: [
-          "Firmware and device integration are the completed portion. The hardware build is still in progress.",
+          "I developed bare-metal firmware on the STM32F405 and integrated the onboard sensors used by a rocket-avionics stack.",
+          "The work lives where clean software assumptions meet noisy measurements, strict timing, and hardware that does not care about your abstraction layer.",
         ],
       },
     ],
@@ -242,24 +205,18 @@ export const projects = [
     title: "EduCore",
     category: "AI",
     year: "2025",
-    subtitle: "Inference without an internet connection.",
+    subtitle: "A learning device that works off-grid.",
     summary:
-      "A solar-powered learning-device project for rural India, built around quantized Phi-3 Mini on Raspberry Pi.",
+      "A solar-powered, offline AI learning device using Raspberry Pi and a quantized language model.",
     role: "Builder",
-    status: "Hardware BOM complete",
-    tech: ["Raspberry Pi", "llama.cpp", "Phi-3 Mini", "Python"],
+    status: "Project",
+    tech: ["Raspberry Pi", "Quantized language model", "Solar power"],
     sections: [
       {
-        title: "Local inference",
+        title: "Built for the absence of infrastructure",
         body: [
-          "EduCore explores an adaptive learning device that can operate offline. Its hardware plan combines a Raspberry Pi, solar power, and a quantized Phi-3 Mini model.",
-          "The constraint is the whole system: model memory, response time, energy use, and the learning interface have to fit on one device. Quantization reduces the memory needed to hold model weights.",
-        ],
-      },
-      {
-        title: "Project state",
-        body: [
-          "The hardware bill of materials is complete. Device testing and evaluation with students are the next questions for the project.",
+          "EduCore combines a Raspberry Pi, solar power, and a quantized language model so the learning device can work without a reliable internet connection.",
+          "The constraint is the whole machine: inference, energy, and the learning experience all have to fit inside the same small hardware budget.",
         ],
       },
     ],
@@ -286,103 +243,22 @@ export const projects = [
     ],
   },
   {
-    slug: "physicsgpt",
-    title: "PhysicsGPT",
-    category: "AI",
-    year: "2025",
-    subtitle: "A physics tutor that runs locally.",
-    summary:
-      "An offline language-model tutor focused on the CBSE Physics curriculum and edge deployment.",
-    role: "Builder",
-    status: "Project archive",
-    tech: ["Python", "Fine-tuning", "Edge inference"],
-    sections: [
-      {
-        title: "A bounded curriculum",
-        body: [
-          "PhysicsGPT is an offline AI tutor fine-tuned around the CBSE Physics curriculum. Its target environment is edge hardware, where memory and inference speed constrain the model.",
-          "A subject-specific tutor needs to handle units, equations, and intermediate reasoning consistently. That makes curriculum alignment and evaluation central to the project.",
-        ],
-      },
-      {
-        title: "Engineering questions",
-        body: [
-          "The useful questions are concrete: can a smaller model explain a derivation, keep units consistent, and remain responsive on local hardware?",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "complianceguard",
-    title: "ComplianceGuard",
-    category: "AI",
-    year: "2025",
-    subtitle: "Two models, one review workflow.",
-    summary:
-      "An assisted review workflow that separates rapid document triage from deeper audit reasoning.",
-    role: "Builder",
-    status: "Prototype",
-    tech: ["Claude API", "Python", "OpenClaw"],
-    sections: [
-      {
-        title: "Review pipeline",
-        body: [
-          "ComplianceGuard separates an initial document-triage pass from deeper reasoning with Claude. The project explores review workflows around SOC 2, HIPAA, GDPR, and ISO 27001.",
-          "Splitting the workflow makes the initial pass and the detailed review separately inspectable. Findings still require the source material and a human reviewer to establish what they mean.",
-        ],
-      },
-      {
-        title: "Scope",
-        body: [
-          "This is a software prototype for assisted review. It does not issue certifications, establish legal compliance, or replace professional assessment.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "anti-sleep",
-    title: "Anti-Sleep Pilot",
-    category: "AI",
-    year: "2026",
-    subtitle: "Reading fatigue through a camera.",
-    summary:
-      "A computer-vision drowsiness-detection prototype built and pitched at HACKSHODH 2026.",
-    role: "Builder",
-    status: "Hackathon prototype",
-    tech: ["Python", "OpenCV", "Computer vision"],
-    sections: [
-      {
-        title: "Vision loop",
-        body: [
-          "Anti-Sleep Pilot explores real-time drowsiness detection from camera input. I built and pitched the project at HACKSHODH 2026.",
-          "The task connects a stream of visual observations to a time-dependent signal. Lighting, head pose, occlusion, and camera placement all affect the reliability of that signal.",
-        ],
-      },
-      {
-        title: "Prototype boundary",
-        body: [
-          "The project is a hackathon prototype. It has not been validated as a safety system and should not be relied on to prevent accidents.",
-        ],
-      },
-    ],
-  },
-  {
     slug: "byteforge",
     title: "ByteForge",
     category: "Community",
     year: "Ongoing",
     subtitle: "A place to build together.",
     summary:
-      "A hardware and AI builder community I co-founded with Pavitra Kushwaha.",
-    role: "Co-founder & VP",
+      "A physical AI and technology community I co-founded, now connecting roughly 4,500 builders and officially affiliated with Hack Club.",
+    role: "Co-founder",
     status: "Community",
     tech: ["Robotics", "Embedded systems", "Applied AI"],
     sections: [
       {
         title: "Peer-led engineering",
         body: [
-          "Pavitra Kushwaha and I co-founded ByteForge. It brings students together for workshops, project sprints, and hands-on work in hardware and AI.",
-          "The projects span embedded systems, robotics, and applied AI. Building with other people creates a useful feedback loop: someone tries your system, finds the part that breaks, and helps you fix it.",
+          "I co-founded ByteForge to give young builders a place to stop talking about hardware and start making it. The community grew to roughly 4,500 members and became officially affiliated with Hack Club.",
+          "The work spans embedded systems, robotics, and applied AI. The useful part is not the member count; it is the moment someone arrives with an idea and leaves with a first build that actually runs.",
         ],
       },
     ],
@@ -417,6 +293,12 @@ export const posts = writingPosts.map((post) => ({
 }));
 
 export const workHistory = [
+  {
+    organization: "Emergent Ventures",
+    role: "Fellow",
+    period: "Oct 2026 - present",
+    description: "$10,000 grant to build Vivacity.",
+  },
   {
     organization: "Vivacity",
     role: "Co-founder & CTO",
@@ -505,6 +387,18 @@ export const recognition = [
     detail: "Winner · 2025",
   },
   {
+    title: "AIBOOMI & Agent Arena Bangalore",
+    detail: "Winner · 2026",
+  },
+  {
+    title: "International Olympiad in Artificial Intelligence",
+    detail: "Mention · 2025",
+  },
+  {
+    title: "International Computer Science Olympiad",
+    detail: "2nd place",
+  },
+  {
     title: "Emergent Ventures",
     detail: "Fellow · $10,000 grant to build Vivacity",
     href: "https://www.mercatus.org/emergent-ventures",
@@ -520,6 +414,29 @@ export const recognition = [
     title: "odyssey.build",
     detail: "$15,000 grant",
     href: "https://odyssey.build/",
+  },
+];
+
+export const programs = [
+  {
+    title: "Forge Residency",
+    detail: "Selective residency for technical and contrarian founders",
+  },
+  {
+    title: "Invention by NoveltyHQ",
+    detail: "30-day hacker house",
+  },
+  {
+    title: "YC Startup School",
+    detail: "India and Paris",
+  },
+  {
+    title: "Entrepreneurs First",
+    detail: "Selected for Winter 2027 · declined",
+  },
+  {
+    title: "SIIC, IIT Kanpur",
+    detail: "Selected for incubation · declined",
   },
 ];
 
@@ -556,11 +473,11 @@ export function routeMeta(path) {
     ],
     "/research": [
       "Research",
-      "Discrete text diffusion, Hindi NLP, MPC, and cryptography. Research notes by Tanish Anand.",
+      "Research across cryptography and diffusion architectures at IIT Kanpur, plus simulation infrastructure for AI agents.",
     ],
     "/work": [
       "Work & background",
-      "Work across Vivacity, ProLearn, IIT Kanpur, ORCA, CD Projekt Red, ByteForge, Anduril, and Prixx Robotics, with dated roles and recognition.",
+      "Work across Vivacity, Emergent Ventures, ProLearn, IIT Kanpur, ORCA, CD Projekt Red, ByteForge, Anduril, and Prixx Robotics, with dated roles and recognition.",
     ],
     "/writing": [
       "Writing",

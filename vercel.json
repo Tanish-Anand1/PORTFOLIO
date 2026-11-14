@@ -20,12 +20,97 @@
     },
     {
       "source": "/projects/rudra",
-      "destination": "/projects/osiris",
+      "destination": "/projects",
       "permanent": true
     },
     {
       "source": "/writing/rudra-camera-ingest",
-      "destination": "/writing/osiris-camera-ingest",
+      "destination": "/writing",
+      "permanent": true
+    },
+    {
+      "source": "/projects/osiris",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/projects/physicsgpt",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/projects/complianceguard",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/projects/anti-sleep",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/writing/osiris-camera-ingest",
+      "destination": "/writing",
+      "permanent": true
+    },
+    {
+      "source": "/writing/bangalore-trip",
+      "destination": "/writing/building-vivacity",
+      "permanent": true
+    },
+    {
+      "source": "/writing/bangalore-day-1",
+      "destination": "/writing/building-vivacity",
+      "permanent": true
+    },
+    {
+      "source": "/writing/bangalore-day-2",
+      "destination": "/writing/building-vivacity",
+      "permanent": true
+    },
+    {
+      "source": "/writing/bangalore-day-3",
+      "destination": "/writing/building-vivacity",
+      "permanent": true
+    },
+    {
+      "source": "/writing/bangalore-day-4",
+      "destination": "/writing/building-vivacity",
+      "permanent": true
+    },
+    {
+      "source": "/writing/bangalore-day-5",
+      "destination": "/writing/building-vivacity",
+      "permanent": true
+    },
+    {
+      "source": "/writing/bangalore-day-6",
+      "destination": "/writing/building-vivacity",
+      "permanent": true
+    },
+    {
+      "source": "/writing/bangalore-day-7",
+      "destination": "/writing/building-vivacity",
+      "permanent": true
+    },
+    {
+      "source": "/writing/bangalore-day-8",
+      "destination": "/writing/building-vivacity",
+      "permanent": true
+    },
+    {
+      "source": "/writing/bangalore-day-9",
+      "destination": "/writing/building-vivacity",
+      "permanent": true
+    },
+    {
+      "source": "/writing/bangalore-day-10",
+      "destination": "/writing/building-vivacity",
+      "permanent": true
+    },
+    {
+      "source": "/writing/byteforge-execron-1",
+      "destination": "/writing/byteforge",
       "permanent": true
     },
     {

@@ -6,8 +6,8 @@ import App from "./portfolio/PortfolioApp.jsx";
 // Preserve the original writing URLs while giving every new page its own URL.
 const legacyPath = window.location.hash.replace(/^#\/?/, "");
 const renamedPaths = {
-  "/projects/rudra": "/projects/osiris",
-  "/writing/rudra-camera-ingest": "/writing/osiris-camera-ingest",
+  "/projects/rudra": "/projects",
+  "/writing/rudra-camera-ingest": "/writing",
 };
 const renamed = renamedPaths[window.location.pathname.replace(/\/$/, "")];
 if (renamed) {

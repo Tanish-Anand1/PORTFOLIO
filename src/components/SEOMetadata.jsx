@@ -164,7 +164,7 @@ const SEOMetadata = () => {
         ],
         "contactPoint": {
           "@type": "ContactPoint",
-          "email": "tanishanand@paxus.in",
+          "email": "tanish@tryvivacity.com",
           "url": "https://cal.com/tanishanand",
           "contactType": "professional inquiries"
         },

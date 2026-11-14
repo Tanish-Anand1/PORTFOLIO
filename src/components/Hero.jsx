@@ -104,7 +104,7 @@ const Hero = ({ isRudraMode, onRudraClose }) => {
                 {/* Removed aria-hidden to fix: [aria-hidden="true"] elements contain focusable descendants */}
                 <div className="sr-only">
                   <span itemProp="description">Tanish Anand is a developer, founder, and researcher building at the intersection of AI, hardware, and the web. Co-founder and CTO of Vivacity, creator of Project Rudra, Research Fellow at IIT Kanpur.</span>
-                  <span itemProp="email">atanish920@gmail.com</span>
+                  <span itemProp="email">tanish@tryvivacity.com</span>
                   <span itemProp="url">https://tanishanand.com</span>
                   <span itemProp="sameAs">https://github.com/Tanish-Anand1</span>
                   <span itemProp="sameAs">https://www.linkedin.com/in/tanish-anand24/</span>

@@ -84,15 +84,15 @@ const CommandPalette = ({ isOpen, onClose, onRudraToggle, isRudraMode, onThemeTo
     {
       id: 'email',
       title: 'Copy Email Address',
-      subtitle: 'atanish920@gmail.com',
+      subtitle: 'tanish@tryvivacity.com',
       icon: (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
           <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
         </svg>
       ),
       action: () => {
-        navigator.clipboard.writeText('atanish920@gmail.com');
-        alert('Copied atanish920@gmail.com to clipboard!');
+        navigator.clipboard.writeText('tanish@tryvivacity.com');
+        alert('Copied tanish@tryvivacity.com to clipboard!');
         onClose();
       },
     },
