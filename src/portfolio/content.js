@@ -449,7 +449,7 @@ export const workHistory = [
       "Built an Android agent that reached 11,000+ users before its technology was acquired.",
   },
   {
-    organization: "CD Projekt",
+    organization: "CD Projekt Red",
     role: "Machine Learning Intern",
     period: "Feb - May 2026",
     description:
@@ -506,7 +506,7 @@ export const recognition = [
   },
   {
     title: "Emergent Ventures",
-    detail: "$10,000 grant to build Vivacity",
+    detail: "Fellow · $10,000 grant to build Vivacity",
     href: "https://www.mercatus.org/emergent-ventures",
     logo: "emergent",
   },
@@ -559,8 +559,8 @@ export function routeMeta(path) {
       "Discrete text diffusion, Hindi NLP, MPC, and cryptography. Research notes by Tanish Anand.",
     ],
     "/work": [
-      "Experience",
-      "Experience across Vivacity, ProLearn, IIT Kanpur, ORCA, CD Projekt, ByteForge, Anduril, and Prixx Robotics, with dated roles and recognition.",
+      "Work & background",
+      "Work across Vivacity, ProLearn, IIT Kanpur, ORCA, CD Projekt Red, ByteForge, Anduril, and Prixx Robotics, with dated roles and recognition.",
     ],
     "/writing": [
       "Writing",

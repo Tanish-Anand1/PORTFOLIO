@@ -101,9 +101,11 @@ const vivacity = await readFile("dist/vivacity.html", "utf8");
 const homepage = await readFile("dist/index.html", "utf8");
 const homepageBody = homepage.split("<body")[1] || homepage;
 assert.ok(homepageBody.includes("Founder, engineer, and robot builder."), "homepage: missing personal introduction");
-assert.ok(homepageBody.includes("11,000+") && homepageBody.includes("Battle of Robots") && homepageBody.includes("Uniform2Unicorn"), "homepage: missing selected proof points");
+assert.ok(homepageBody.includes("Emergent Ventures") && homepageBody.includes("CD Projekt RED") && homepageBody.includes("Anduril"), "homepage: missing selected proof points");
+assert.ok(homepageBody.includes("Against the whole world.") && homepageBody.includes("I work at the intersection of AI, simulation, research, and education."), "homepage: missing signature line or LinkedIn one-liner");
+assert.ok(homepageBody.indexOf("Emergent Ventures") < homepageBody.indexOf("CD Projekt RED") && homepageBody.indexOf("CD Projekt RED") < homepageBody.indexOf("Anduril"), "homepage: highlight order should lead with the grant, then two roles");
 assert.ok(homepageBody.indexOf('class="highlights"') < homepageBody.indexOf('class="home-vivacity"'), "homepage: personal proof should precede the product section");
-assert.ok(!/\bgrant\b/i.test(homepageBody), "homepage: grant belongs in recognition, not the homepage");
+assert.ok(homepageBody.includes("$10,000 grant to build Vivacity"), "homepage: missing the first grant highlight");
 assert.ok(!/investor brief|phone number|birth date|equity split|school plans/i.test(homepageBody), "homepage: removed or private copy remains");
 const projectOrder = ["orca", "robowars", "airis", "orbis-2045", "sudo", "whocodedmore", "clusterorch-gym", "educore"];
 assert.deepEqual(projects.slice(0, projectOrder.length).map((project) => project.slug), projectOrder, "project index: application priorities are out of order");
@@ -122,10 +124,11 @@ assert.ok(vivacity.includes("subscription use") && vivacity.includes("pay-as-you
 assert.ok(!/\$\s?\d|\b\d+\s+(?:robotics\s+)?teams\b/i.test(vivacity), "/vivacity: a customer or financial figure is public");
 assert.ok(!/Armatrix|investor brief/i.test(vivacity), "/vivacity: private counterparty or removed page copy remains");
 const experience = await readFile("dist/work.html", "utf8");
-for (const employer of ["Vivacity", "ProLearn", "IIT Kanpur", "ORCA", "CD Projekt", "ByteForge", "Anduril Industries", "Prixx Robotics"]) {
+for (const employer of ["Vivacity", "ProLearn", "IIT Kanpur", "ORCA", "CD Projekt Red", "ByteForge", "Anduril Industries", "Prixx Robotics"]) {
   assert.ok(experience.includes(employer), `/work: missing ${employer} from the timeline`);
 }
 assert.ok(experience.includes('id="recognition"'), "/work: missing recognition section");
+assert.ok(experience.includes('id="cd-projekt-red"') && experience.includes('id="anduril"'), "/work: missing direct links for the homepage role highlights");
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
 assert.ok(!sitemap.includes("/vivacity/brief"), "sitemap: removed brief route remains");
 assert.ok(!sitemap.includes("/work/emergent-ventures"), "sitemap: removed grant article remains");

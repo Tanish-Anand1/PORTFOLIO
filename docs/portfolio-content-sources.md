@@ -4,7 +4,11 @@ Updated 2026-11-14 from the user-provided YC application and the existing site a
 
 ## Direction
 
-An experience-led founder, engineer, and robot-builder portfolio. The homepage opens on Tanish and real robotics work, then links to projects and a dated experience timeline. Vivacity is current work, presented lower on the homepage and on its own page. The visual system remains dark, editorial, compact, and evidence-led, using Geist, Geist Mono, existing photographs, and restrained motion.
+An experience-led founder, engineer, and robot-builder portfolio. The homepage uses the owner-provided signature line and the LinkedIn About one-liner, then highlights the Emergent Ventures grant, CD Projekt Red, and Anduril. Vivacity is current work, presented lower on the homepage and on its own page. Work and project pages keep their existing editorial layout. The visual system remains dark, editorial, compact, and evidence-led, using Geist, Geist Mono, existing photographs, and restrained motion.
+
+## LinkedIn line
+
+The public profile's indexed About line reads: “I work at the intersection of AI, simulation, research, and education.” Direct profile fetching was blocked by LinkedIn; the line was visible in its search index on 2026-11-14. Source: https://linkedin.com/in/tanish-anand24.
 
 ## Application-based claims
 
@@ -13,14 +17,14 @@ The content below was supplied by the site owner in a YC application. Public cop
 - ORCA: an Android agent for WhatsApp and Telegram that reached 11,000+ users before a technology acquisition. Post-acquisition integration work supported native Swiggy food-ordering capabilities in the JioHotstar ecosystem. The portfolio does not name the buyer.
 - Robowars: winner of Battle of Robots, Russia, in the 1.5 kg category (2024); winner of the 8 kg category at IIT Bombay International Robowars (2025). Existing archive photographs are not attributed to a specific event unless verified.
 - Uniform2Unicorn: 1st place among 3,500+ applicants (2026).
-- Work timeline and dates: Vivacity (Jul 2026 - present), ProLearn (Jun - Oct 2026), IIT Kanpur (Apr - Oct 2026), ORCA (Apr - Jul 2026), CD Projekt (Feb - May 2026), ByteForge (Sep 2025 - Sep 2026), Anduril Industries (Sep 2025 - Mar 2026), and Prixx Robotics (Jan 2024 - Aug 2025). Role and summary copy follows the application. Anduril technical details remain confidential.
+- Work timeline and dates: Vivacity (Jul 2026 - present), ProLearn (Jun - Oct 2026), IIT Kanpur (Apr - Oct 2026), ORCA (Apr - Jul 2026), CD Projekt Red (Feb - May 2026), ByteForge (Sep 2025 - Sep 2026), Anduril Industries (Sep 2025 - Mar 2026), and Prixx Robotics (Jan 2024 - Aug 2025). Role and summary copy follows the application. Anduril technical details remain confidential.
 - Other application projects: Sudo, WhoCodedMore, AIRIS, ClusterOrch-Gym, ORBIS 2045, and EduCore. SYNORA is described only as exploratory research, not as a validated thought-decoding system.
 
 ### Vivacity reporting
 
 The owner-provided application describes company-reported product usage, a separate pay-as-you-go experiment, and a signed letter of intent. The website does not publish customer counts, monthly revenue, payment amounts, or the LOI counterparty. Keep financial and customer details private unless the owner explicitly changes this instruction.
 
-The application reports a $10,000 Emergent Ventures grant and a $15,000 odyssey.build grant. These appear only in recognition, separate from customers, revenue, and investment. The Emergent Ventures page identifies the Mercatus Center as program administrator; its link is attribution and does not imply endorsement.
+The application reports a $10,000 Emergent Ventures grant and a $15,000 odyssey.build grant. The Emergent Ventures fellowship and grant appear first in the homepage highlights and again under recognition; Odyssey is listed under recognition. Grants are separate from customers, revenue, and investment. The Emergent Ventures page identifies the Mercatus Center as program administrator; its link is attribution and does not imply endorsement.
 ## Product boundary
 
 Vivacity is described from the application as virtual labs for AI agents to test physical-world hypotheses, starting with industrial robotics. The working beta is company-reported. Its current interactive orbital workbench on the portfolio is an independent client-side explainer, not a production Vivacity integration. The explainer uses dimensionless two-body gravity, velocity Verlet, explicit collision stopping, analytic periapsis and numerical energy-drift checks. No external network, credentials, analytics, or user-data collection are involved.

@@ -181,40 +181,48 @@ function Home() {
           Tanish Anand<span className="name-period">.</span>
         </h1>
         <p style={{ fontStyle: "italic", color: "var(--muted)", margin: "-0.5rem 0 1.5rem 0" }}>
-          Founder, engineer, and robot builder.
+          Against the whole world.
         </p>
         <p className="intro-lead">
           <CompanyText>
-            I build software and hardware, from AI systems and firmware to
-            competition robots. My work is grounded in making things that run
-            outside a demo.
+            I work at the intersection of AI, simulation, research, and education.
           </CompanyText>
         </p>
         <p className="intro-secondary">
           <CompanyText>
-            Currently building <a href="/vivacity">Vivacity</a>. Previously:
-            {" "}ORCA, ProLearn, and research at <a href="/research">IIT Kanpur</a>.
+            Founder, engineer, and robot builder. Currently building <a href="/vivacity">Vivacity</a>.
           </CompanyText>
         </p>
       </section>
       <section className="highlights" aria-label="Selected work and recognition">
-        <a className="highlight" href="/projects/orca">
-          <strong>ORCA</strong>
-          <span className="highlight-detail">11,000+ users before its technology acquisition</span>
+        <a className="highlight" href="https://www.mercatus.org/emergent-ventures" target="_blank" rel="noreferrer">
+          <Brand name="emergent">Emergent Ventures</Brand>
+          <span className="highlight-detail">Fellow · $10,000 grant to build Vivacity</span>
+          <Arrow external />
+        </a>
+        <a className="highlight" href="/work#cd-projekt-red">
+          <strong>CD Projekt RED</strong>
+          <span className="highlight-detail">Machine learning internship</span>
           <Arrow />
         </a>
-        <a className="highlight" href="/projects/robowars">
-          <strong>Battle of Robots</strong>
-          <span className="highlight-detail">Winner, Russia · 1.5 kg category</span>
+        <a className="highlight" href="/work#anduril">
+          <Brand name="anduril">Anduril</Brand>
+          <span className="highlight-detail">Firmware collaboration · details confidential</span>
           <Arrow />
         </a>
-        <a className="highlight" href="/work#recognition">
-          <strong>Uniform2Unicorn</strong>
-          <span className="highlight-detail">1st place among 3,500+ applicants</span>
-          <Arrow />
-        </a>
+        <div className="grant-attribution" aria-label="Grant program and administrator">
+          <span className="grant-attribution-label">Grant program</span>
+          <a href="https://www.mercatus.org/emergent-ventures" target="_blank" rel="noreferrer" aria-label="Emergent Ventures official page (opens in a new tab)">
+            <Brand name="emergent">Emergent Ventures</Brand>
+          </a>
+          <span className="grant-attribution-separator" aria-hidden="true">·</span>
+          <span className="grant-attribution-label">Administered by</span>
+          <a href="https://www.mercatus.org/" target="_blank" rel="noreferrer" aria-label="Mercatus Center official page (opens in a new tab)">
+            <Brand name="mercatus">Mercatus Center</Brand>
+          </a>
+        </div>
         <a className="quiet-link background-link" href="/work">
-          Experience & recognition <Arrow />
+          Work & background <Arrow />
         </a>
       </section>
       <section className="home-vivacity">
@@ -898,16 +906,19 @@ function Research() {
 function Work() {
   return (
     <>
-      <PageHeader title="Experience">
+      <PageHeader title="Work & background">
         <p>
           <CompanyText>
-            Building products, studying systems, and competing with robots.
+            AI research, open-source systems, and hardware.
           </CompanyText>
         </p>
       </PageHeader>
       <article className="article-body work-body">
         {workHistory.map((item) => (
-          <section key={item.organization}>
+          <section
+            key={item.organization}
+            id={item.organization === "Anduril Industries" ? "anduril" : item.organization.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
+          >
             <h2>
               {item.href ? <a href={item.href}>{item.organization}</a> : item.organization}
             </h2>
