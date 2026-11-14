@@ -548,7 +548,7 @@ export function routeMeta(path) {
     ],
     "/vivacity": [
       "Vivacity",
-      "Virtual labs for AI agents to test hypotheses about the physical world, starting with industrial robotics. Product description and traction figures are labeled as company-reported in a YC application.",
+      "Virtual labs for AI agents to test hypotheses about the physical world, starting with industrial robotics. Product description and traction are labeled as company-reported.",
     ],
     "/projects": [
       "Projects",

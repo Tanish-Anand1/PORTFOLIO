@@ -185,7 +185,8 @@ function Home() {
         </p>
         <p className="intro-lead">
           <CompanyText>
-            I work at the intersection of AI, simulation, research, and education.
+            I’m 16, building Vivacity: virtual labs where AI agents test
+            hypotheses against the physical world.
           </CompanyText>
         </p>
         <p className="intro-secondary">
@@ -201,13 +202,18 @@ function Home() {
           <Arrow external />
         </a>
         <a className="highlight" href="/work#cd-projekt-red">
-          <strong>CD Projekt RED</strong>
+          <Brand name="cdprojektred">CD Projekt RED</Brand>
           <span className="highlight-detail">Machine learning internship</span>
           <Arrow />
         </a>
         <a className="highlight" href="/work#anduril">
           <Brand name="anduril">Anduril</Brand>
           <span className="highlight-detail">Firmware collaboration · details confidential</span>
+          <Arrow />
+        </a>
+        <a className="highlight" href="/projects/robowars">
+          <Brand name="iitb">IIT Bombay</Brand>
+          <span className="highlight-detail">International Robowars ’25 · 8 kg winner</span>
           <Arrow />
         </a>
         <div className="grant-attribution" aria-label="Grant program and administrator">
@@ -248,11 +254,8 @@ function Home() {
           Run a short, inspectable policy example in the browser. The physics
           executes here; the agent policy is illustrative, not production AI.
         </p>
-        <a className="text-link" href="/vivacity#playground">
-          Explore the orbital model <Arrow />
-        </a>
         <a className="text-link" href="/vivacity#agent-run">
-          Run the short agent example <Arrow />
+          Open the inspectable product run <Arrow />
         </a>
       </section>
       <section className="home-projects">
@@ -358,7 +361,7 @@ function Vivacity() {
           Run the example <Arrow />
         </a>
         <a href="#traction">
-          Early progress <Arrow />
+          Early traction <Arrow />
         </a>
       </div>
       <article className="article-body">
@@ -429,61 +432,20 @@ if report.passed:
       </article>
       <article className="article-body">
         <section id="traction">
-          <h2>Early progress</h2>
-          <p className="work-role">YC application / company-reported</p>
+          <h2>Early traction, built in the real world</h2>
+          <p className="work-role">Company-reported / current snapshot</p>
           <p>
-            The application describes subscription use, a separate pay-as-you-go
-            experiment, and a signed letter of intent.
+            Vivacity has three paying customers and two design partners working
+            with us as the product takes shape.
           </p>
           <p>
-            Customer counts and financial details are kept private. The LOI
-            counterparty is not named.
+            A separate pay-as-you-go experiment also generated paid use,
+            alongside a signed letter of intent. Revenue, payment amounts, and
+            the LOI counterparty remain private.
           </p>
         </section>
       </article>
       <AgentRunDemo />
-      <section id="playground" className="playground-section">
-        <p className="experiment-kicker mono">
-          Vivacity / Research experiments / 001
-        </p>
-        <h2>Orbital dynamics workbench.</h2>
-        <p className="section-description">
-          <CompanyText>
-            Apply an impulse, inspect the trajectory, and compare
-            counterfactuals. Verify the physics before promoting a branch.
-          </CompanyText>
-        </p>
-        <OrbitSimulation />
-        <details className="model-details">
-          <summary>Model, units & constraints</summary>
-          <div>
-            <p>
-              <CompanyText>
-                This local example integrates Newtonian two-body motion with
-                velocity Verlet. The gravitational parameter μ and central-body
-                radius R are both 1. The initial orbital radius is 1.8 R, with
-                circular speed √(μ/r).
-              </CompanyText>
-            </p>
-            <p>
-              <CompanyText>
-                Each branch is simulated for up to 20 dimensionless time units
-                at Δt = 0.0125. Integration stops if the body intersects the
-                central surface. The model excludes drag, perturbations, and
-                multi-body interactions.
-              </CompanyText>
-            </p>
-            <p>
-              <CompanyText>
-                Verification checks negative specific energy, analytic periapsis
-                above 1 R, and maximum absolute energy drift below 0.001. Commit
-                promotes the simulated endpoint. Rollback restores the previous
-                parent. Reset restores the initial circular orbit.
-              </CompanyText>
-            </p>
-          </div>
-        </details>
-      </section>
       <article className="article-body">
         <section>
           <h2>State, observations, and rendering</h2>

@@ -221,8 +221,8 @@ export default function OrbitSimulation({ compact = false }) {
           </button>
         )}
         {compact && (
-          <a href="/vivacity#playground" className="sim-expand">
-            Open playground <span aria-hidden="true">↗</span>
+          <a href="/vivacity#agent-run" className="sim-expand">
+            Open product run <span aria-hidden="true">↗</span>
           </a>
         )}
       </div>

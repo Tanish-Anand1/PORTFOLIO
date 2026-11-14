@@ -7,13 +7,13 @@ Founder, engineer, and robot builder. This site documents Tanish Anand's experie
 - [Homepage](https://tanishanand.com/): personal introduction and selected work
 - [Work & background](https://tanishanand.com/work): dated roles and recognition
 - [Projects](https://tanishanand.com/projects): project index
-- [Vivacity](https://tanishanand.com/vivacity): current work, use case, and application-reported progress
+- [Vivacity](https://tanishanand.com/vivacity): current work, use case, and company-reported traction
 - [Research](https://tanishanand.com/research): research context and references
 - [Writing](https://tanishanand.com/writing): notes and essays
 - [Resume](https://tanishanand.com/Tanish_Anand_Resume.txt)
 
 Signature line: “Against the whole world.”
-LinkedIn About line: “I work at the intersection of AI, simulation, research, and education.”
+Homepage one-liner: “I’m 16, building Vivacity: virtual labs where AI agents test hypotheses against the physical world.”
 
 ## Selected work
 
@@ -43,7 +43,7 @@ Vivacity (Jul 2026 - present), ProLearn (Jun - Oct 2026), IIT Kanpur (Apr - Oct 
 
 ## Vivacity progress
 
-Vivacity builds virtual labs where AI agents test hypotheses about the physical world, starting with industrial robotics. The YC application describes company-reported product usage, a separate pay-as-you-go experiment, and a signed letter of intent. Customer counts and financial details are kept private, and the LOI counterparty is not named.
+Vivacity builds virtual labs where AI agents test hypotheses about the physical world, starting with industrial robotics. The company reports three paying customers, two design partners, paid use through a separate pay-as-you-go experiment, and a signed letter of intent. Revenue, payment amounts, customer identities, and the LOI counterparty remain private.
 ## Contact
 
 Email: tanishanand@paxus.in

@@ -101,9 +101,10 @@ const vivacity = await readFile("dist/vivacity.html", "utf8");
 const homepage = await readFile("dist/index.html", "utf8");
 const homepageBody = homepage.split("<body")[1] || homepage;
 assert.ok(homepageBody.includes("Founder, engineer, and robot builder."), "homepage: missing personal introduction");
-assert.ok(homepageBody.includes("Emergent Ventures") && homepageBody.includes("CD Projekt RED") && homepageBody.includes("Anduril"), "homepage: missing selected proof points");
-assert.ok(homepageBody.includes("Against the whole world.") && homepageBody.includes("I work at the intersection of AI, simulation, research, and education."), "homepage: missing signature line or LinkedIn one-liner");
+assert.ok(homepageBody.includes("Emergent Ventures") && homepageBody.includes("CD Projekt RED") && homepageBody.includes("Anduril") && homepageBody.includes("IIT Bombay"), "homepage: missing selected proof points");
+assert.ok(homepageBody.includes("Against the whole world.") && homepageBody.includes("I’m 16, building") && homepageBody.includes("virtual labs where AI agents test hypotheses against the physical world."), "homepage: missing signature line or founder one-liner");
 assert.ok(homepageBody.indexOf("Emergent Ventures") < homepageBody.indexOf("CD Projekt RED") && homepageBody.indexOf("CD Projekt RED") < homepageBody.indexOf("Anduril"), "homepage: highlight order should lead with the grant, then two roles");
+assert.ok(homepageBody.includes('/brands/cdprojektred.png') && homepageBody.includes('/brands/iitb.png'), "homepage: missing CD Projekt RED or robotics logo");
 assert.ok(homepageBody.indexOf('class="highlights"') < homepageBody.indexOf('class="home-vivacity"'), "homepage: personal proof should precede the product section");
 assert.ok(homepageBody.includes("$10,000 grant to build Vivacity"), "homepage: missing the first grant highlight");
 assert.ok(!/investor brief|phone number|birth date|equity split|school plans/i.test(homepageBody), "homepage: removed or private copy remains");
@@ -113,15 +114,18 @@ for (const slug of projectOrder) {
   assert.ok(routeList.includes(`/projects/${slug}`), `project index: missing ${slug}`);
 }
 assert.ok(
-  vivacity.includes("Inclined") && vivacity.includes("Orbital plane"),
-  "/vivacity: missing simulation camera scenes",
+  vivacity.includes("PRODUCT RUN / BROWSER-SIDE") && vivacity.includes("An action. A bad outcome. A better branch."),
+  "/vivacity: missing the inspectable product run",
 );
 assert.ok(
   !vivacity.includes("vivacity-lab.glb"),
   "/vivacity: obsolete Blender asset reference",
 );
-assert.ok(vivacity.includes("subscription use") && vivacity.includes("pay-as-you-go") && vivacity.includes("signed letter of intent"), "/vivacity: missing anonymized progress summary");
-assert.ok(!/\$\s?\d|\b\d+\s+(?:robotics\s+)?teams\b/i.test(vivacity), "/vivacity: a customer or financial figure is public");
+assert.ok(vivacity.includes("Early traction, built in the real world"), "/vivacity: missing traction heading");
+assert.ok(vivacity.includes("three paying customers") && vivacity.includes("two design partners") && vivacity.includes("pay-as-you-go") && vivacity.includes("signed letter of intent"), "/vivacity: missing company-reported traction summary");
+assert.ok(!/YC application|id="playground"|Orbital dynamics workbench/i.test(vivacity), "/vivacity: removed naming or duplicate experiment remains");
+assert.equal((vivacity.match(/id="agent-run"/g) || []).length, 1, "/vivacity: expected one inspectable product run");
+assert.ok(!/\$\s?\d|USD|monthly revenue|per month/i.test(vivacity), "/vivacity: a financial figure is public");
 assert.ok(!/Armatrix|investor brief/i.test(vivacity), "/vivacity: private counterparty or removed page copy remains");
 const experience = await readFile("dist/work.html", "utf8");
 for (const employer of ["Vivacity", "ProLearn", "IIT Kanpur", "ORCA", "CD Projekt Red", "ByteForge", "Anduril Industries", "Prixx Robotics"]) {
@@ -150,7 +154,8 @@ for (const text of sourceTexts) {
   assert.ok(!/phone number|birth date|equity split|school plans|Armatrix/i.test(text), "public text file: private or removed detail remains");
 }
 const llmsProgress = sourceTexts[1].split("## Vivacity progress")[1]?.split("## Contact")[0] || "";
-assert.ok(!/\$\s?\d|\b\d+\s+(?:robotics\s+)?teams\b/i.test(llmsProgress), "llms.txt: customer counts or financial details are public");
+assert.ok(llmsProgress.includes("three paying customers") && llmsProgress.includes("two design partners") && llmsProgress.includes("pay-as-you-go"), "llms.txt: missing traction summary");
+assert.ok(!/YC application|\$\s?\d|USD|monthly revenue|per month/i.test(llmsProgress), "llms.txt: removed naming or financial details are public");
 for (const [oldPath, target] of [
   ["/projects/rudra", "/projects/osiris"],
   ["/writing/rudra-camera-ingest", "/writing/osiris-camera-ingest"],

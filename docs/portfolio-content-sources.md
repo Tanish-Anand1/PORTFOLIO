@@ -1,18 +1,18 @@
 # Portfolio content record
 
-Updated 2026-11-14 from the user-provided YC application and the existing site archive.
+Updated 2026-11-14 from owner-provided materials and the existing site archive.
 
 ## Direction
 
-An experience-led founder, engineer, and robot-builder portfolio. The homepage uses the owner-provided signature line and the LinkedIn About one-liner, then highlights the Emergent Ventures grant, CD Projekt Red, and Anduril. Vivacity is current work, presented lower on the homepage and on its own page. Work and project pages keep their existing editorial layout. The visual system remains dark, editorial, compact, and evidence-led, using Geist, Geist Mono, existing photographs, and restrained motion.
+An experience-led founder, engineer, and robot-builder portfolio. The homepage uses the owner-provided signature and founder one-liner, then highlights the Emergent Ventures grant, CD Projekt RED, Anduril, and the IIT Bombay Robowars win. Vivacity is current work, presented lower on the homepage and on its own page. Work and project pages keep their existing editorial layout. The visual system remains dark, editorial, compact, and evidence-led, using Geist, Geist Mono, existing photographs, and restrained motion.
 
 ## LinkedIn line
 
-The public profile's indexed About line reads: “I work at the intersection of AI, simulation, research, and education.” Direct profile fetching was blocked by LinkedIn; the line was visible in its search index on 2026-11-14. Source: https://linkedin.com/in/tanish-anand24.
+The public LinkedIn profile was consulted on 2026-11-14. Direct profile fetching was blocked by LinkedIn, while its indexed preview was accessible. The homepage ultimately uses the owner's requested Vivacity one-liner rather than the indexed About text. Source: https://linkedin.com/in/tanish-anand24.
 
 ## Application-based claims
 
-The content below was supplied by the site owner in a YC application. Public copy is framed as owner-reported, not independently audited.
+The content below was supplied by the site owner. Public copy is framed as owner-reported, not independently audited.
 
 - ORCA: an Android agent for WhatsApp and Telegram that reached 11,000+ users before a technology acquisition. Post-acquisition integration work supported native Swiggy food-ordering capabilities in the JioHotstar ecosystem. The portfolio does not name the buyer.
 - Robowars: winner of Battle of Robots, Russia, in the 1.5 kg category (2024); winner of the 8 kg category at IIT Bombay International Robowars (2025). Existing archive photographs are not attributed to a specific event unless verified.
@@ -22,7 +22,7 @@ The content below was supplied by the site owner in a YC application. Public cop
 
 ### Vivacity reporting
 
-The owner-provided application describes company-reported product usage, a separate pay-as-you-go experiment, and a signed letter of intent. The website does not publish customer counts, monthly revenue, payment amounts, or the LOI counterparty. Keep financial and customer details private unless the owner explicitly changes this instruction.
+The owner reports three paying customers, two design partners, paid use through a separate pay-as-you-go experiment, and a signed letter of intent. The website does not publish revenue, payment amounts, customer identities, or the LOI counterparty. Keep financial details and identities private unless the owner explicitly changes this instruction.
 
 The application reports a $10,000 Emergent Ventures grant and a $15,000 odyssey.build grant. The Emergent Ventures fellowship and grant appear first in the homepage highlights and again under recognition; Odyssey is listed under recognition. Grants are separate from customers, revenue, and investment. The Emergent Ventures page identifies the Mercatus Center as program administrator; its link is attribution and does not imply endorsement.
 ## Product boundary
@@ -33,7 +33,7 @@ Vivacity is described from the application as virtual labs for AI agents to test
 
 - Competition and robot photographs are existing files in `public/story`. Competition photographs remain in the project archive and are not attributed to the Russia event unless verified.
 - Existing ORBIS/ARGUS project images remain from the site archive; the ARGUS image file retains its historic filename.
-- Brand marks are local assets under `public/brands`. The Emergent Ventures and Mercatus E/M monograms are original site marks, not their official logos; the organization names link to their official pages. They provide attribution, not proof of endorsement or terms beyond the owner-provided grant facts.
+- Brand marks are local assets under `public/brands`. The CD PROJEKT RED bird mark is cropped from the studio's official 2026 digital press asset: https://www.cdprojekt.com/en/media/logotypes/. The Emergent Ventures and Mercatus E/M monograms are original site marks, not their official logos; the organization names link to their official pages. Marks provide attribution, not proof of endorsement or terms beyond the owner-provided facts.
 - Vivacity: https://tryvivacity.com/ and https://demo.tryvivacity.com/workspace, supplied in the application.
 - Sudo: https://trysudo.in. WhoCodedMore: https://whocodedmore.com.
 

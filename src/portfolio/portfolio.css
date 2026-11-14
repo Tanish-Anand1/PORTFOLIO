@@ -1981,6 +1981,9 @@ figcaption {
   background: #d7d5ce;
   padding: 2px;
 }
+.brand img[src*="cdprojektred"] {
+  filter: brightness(0) invert(0.84);
+}
 
 /* Company marks remain typographic details, including in long-form copy. */
 .brand-inline img {
