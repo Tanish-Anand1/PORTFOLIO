@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import { resolve } from "node:path";
-import { routeList, routeMeta, site } from "../src/portfolio/content.js";
+import { projects, routeList, routeMeta, site } from "../src/portfolio/content.js";
 
 const base = (process.argv[2] || process.env.PORTFOLIO_PREVIEW_URL || "http://127.0.0.1:4280").replace(/\/$/, "");
 console.log(`Verifying ${base}`);
@@ -98,6 +98,18 @@ for (const route of routeList) {
 }
 const missing = await readFile("dist/404.html", "utf8");
 const vivacity = await readFile("dist/vivacity.html", "utf8");
+const homepage = await readFile("dist/index.html", "utf8");
+const homepageBody = homepage.split("<body")[1] || homepage;
+assert.ok(homepageBody.includes("Founder, engineer, and robot builder."), "homepage: missing personal introduction");
+assert.ok(homepageBody.includes("11,000+") && homepageBody.includes("Battle of Robots") && homepageBody.includes("Uniform2Unicorn"), "homepage: missing selected proof points");
+assert.ok(homepageBody.indexOf('class="highlights"') < homepageBody.indexOf('class="home-vivacity"'), "homepage: personal proof should precede the product section");
+assert.ok(!/\bgrant\b/i.test(homepageBody), "homepage: grant belongs in recognition, not the homepage");
+assert.ok(!/investor brief|phone number|birth date|equity split|school plans/i.test(homepageBody), "homepage: removed or private copy remains");
+const projectOrder = ["orca", "robowars", "airis", "orbis-2045", "sudo", "whocodedmore", "clusterorch-gym", "educore"];
+assert.deepEqual(projects.slice(0, projectOrder.length).map((project) => project.slug), projectOrder, "project index: application priorities are out of order");
+for (const slug of projectOrder) {
+  assert.ok(routeList.includes(`/projects/${slug}`), `project index: missing ${slug}`);
+}
 assert.ok(
   vivacity.includes("Inclined") && vivacity.includes("Orbital plane"),
   "/vivacity: missing simulation camera scenes",
@@ -106,6 +118,36 @@ assert.ok(
   !vivacity.includes("vivacity-lab.glb"),
   "/vivacity: obsolete Blender asset reference",
 );
+assert.ok(vivacity.includes("subscription use") && vivacity.includes("pay-as-you-go") && vivacity.includes("signed letter of intent"), "/vivacity: missing anonymized progress summary");
+assert.ok(!/\$\s?\d|\b\d+\s+(?:robotics\s+)?teams\b/i.test(vivacity), "/vivacity: a customer or financial figure is public");
+assert.ok(!/Armatrix|investor brief/i.test(vivacity), "/vivacity: private counterparty or removed page copy remains");
+const experience = await readFile("dist/work.html", "utf8");
+for (const employer of ["Vivacity", "ProLearn", "IIT Kanpur", "ORCA", "CD Projekt", "ByteForge", "Anduril Industries", "Prixx Robotics"]) {
+  assert.ok(experience.includes(employer), `/work: missing ${employer} from the timeline`);
+}
+assert.ok(experience.includes('id="recognition"'), "/work: missing recognition section");
+const sitemap = await readFile("dist/sitemap.xml", "utf8");
+assert.ok(!sitemap.includes("/vivacity/brief"), "sitemap: removed brief route remains");
+assert.ok(!sitemap.includes("/work/emergent-ventures"), "sitemap: removed grant article remains");
+for (const route of routeList) {
+  assert.ok(sitemap.includes(`${site.url}${route === "/" ? "/" : route}`), `sitemap: missing ${route}`);
+}
+for (const [oldPath, target] of [
+  ["/vivacity/brief", "/vivacity"],
+  ["/work/emergent-ventures", "/work#recognition"],
+]) {
+  const redirectHtml = await readFile(resolve("dist", `.${oldPath}.html`), "utf8");
+  assert.ok(redirectHtml.includes(`url=${target}`), `${oldPath}: missing static redirect to ${target}`);
+}
+const sourceTexts = await Promise.all([
+  readFile("public/Tanish_Anand_Resume.txt", "utf8"),
+  readFile("public/llms.txt", "utf8"),
+]);
+for (const text of sourceTexts) {
+  assert.ok(!/phone number|birth date|equity split|school plans|Armatrix/i.test(text), "public text file: private or removed detail remains");
+}
+const llmsProgress = sourceTexts[1].split("## Vivacity progress")[1]?.split("## Contact")[0] || "";
+assert.ok(!/\$\s?\d|\b\d+\s+(?:robotics\s+)?teams\b/i.test(llmsProgress), "llms.txt: customer counts or financial details are public");
 for (const [oldPath, target] of [
   ["/projects/rudra", "/projects/osiris"],
   ["/writing/rudra-camera-ingest", "/writing/osiris-camera-ingest"],

@@ -9,6 +9,16 @@
   ],
   "redirects": [
     {
+      "source": "/vivacity/brief",
+      "destination": "/vivacity",
+      "permanent": true
+    },
+    {
+      "source": "/work/emergent-ventures",
+      "destination": "/work#recognition",
+      "permanent": true
+    },
+    {
       "source": "/projects/rudra",
       "destination": "/projects/osiris",
       "permanent": true

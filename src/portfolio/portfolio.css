@@ -961,51 +961,6 @@ pre code {
 .agent-run .export-trace {
   margin-top: 14px;
 }
-.investor-brief section {
-  margin-top: 39px;
-}
-.investor-brief h2 {
-  max-width: 690px;
-}
-.brief-status {
-  color: var(--accent);
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  margin: 0 0 10px;
-}
-.investor-brief .brief-caveat {
-  border-left: 1px solid var(--line);
-  padding-left: 14px;
-  font-size: 13px;
-}
-.brief-grant-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 28px;
-  border-top: 1px solid var(--line);
-  margin-top: 20px;
-  padding-top: 16px;
-}
-.brief-grant-links a {
-  display: grid;
-  gap: 7px;
-  color: var(--text);
-  font-size: 12px;
-}
-.brief-grant-links .brand img {
-  width: 16px;
-  height: 16px;
-  margin-right: 6px;
-  vertical-align: -3px;
-}
-.brief-grant-links a span {
-  color: var(--muted);
-  font-size: 10px;
-}
-.brief-contact {
-  border-top: 1px solid var(--line);
-  padding-top: 22px;
-}
 .model-details {
   margin-top: 20px;
   border-bottom: 1px solid var(--line);
@@ -2552,8 +2507,5 @@ figcaption {
   }
   .agent-branch {
     min-height: 76px;
-  }
-  .brief-grant-links {
-    gap: 16px;
   }
 }

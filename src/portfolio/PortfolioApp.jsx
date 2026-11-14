@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import OrbitSimulation from "./OrbitSimulation.jsx";
 import AgentRunDemo from "./AgentRunDemo.jsx";
-import { site, highlights, projects, posts, workNotes, routeMeta } from "./content.js";
+import { site, projects, posts, workHistory, recognition, routeMeta } from "./content.js";
 import { Brand, CompanyText } from "./Brand.jsx";
 
 const emptyWriterContent = { posts: [], deletedSlugs: [], updatedAt: null };
@@ -149,10 +149,10 @@ function schemaFor(path, activePosts = posts) {
   if (path === "/vivacity") {
     schema.mainEntity = {
       "@type": "TechArticle",
-      headline: "Vivacity: simulation infrastructure for AI agents",
+      headline: "Vivacity: virtual labs for industrial robotics",
       description: meta.description,
       author: { "@type": "Person", name: site.name, url: site.url },
-      about: ["simulation runtime", "persistent world state", "branching execution", "verification"],
+      about: ["industrial robotics", "robot simulation", "AI agents", "physical experiments"],
     };
   }
   const post = activePosts.find(
@@ -181,51 +181,40 @@ function Home() {
           Tanish Anand<span className="name-period">.</span>
         </h1>
         <p style={{ fontStyle: "italic", color: "var(--muted)", margin: "-0.5rem 0 1.5rem 0" }}>
-          Against the whole world.
+          Founder, engineer, and robot builder.
         </p>
         <p className="intro-lead">
           <CompanyText>
-            I’m 16. Founder & CTO of{" "}
-            <a href="/vivacity">
-              <Brand name="vivacity">Vivacity</Brand>
-            </a>
-            , building simulation infrastructure for AI agents.
+            I build software and hardware, from AI systems and firmware to
+            competition robots. My work is grounded in making things that run
+            outside a demo.
           </CompanyText>
         </p>
         <p className="intro-secondary">
           <CompanyText>
-            Research Fellow at{" "}
-            <a href="/research">
-              <Brand name="iitk">IIT Kanpur</Brand>
-            </a>
-            . I work on AI systems, robotics, and the software underneath them.
+            Currently building <a href="/vivacity">Vivacity</a>. Previously:
+            {" "}ORCA, ProLearn, and research at <a href="/research">IIT Kanpur</a>.
           </CompanyText>
         </p>
       </section>
-      <section
-        className="highlights"
-        aria-label="Selected work and recognition"
-      >
-        {highlights.map((item) => (
-          <a className="highlight" key={item.name} href={item.href}>
-            <Brand name={item.logo}>{item.name}</Brand>
-            <span className="highlight-detail">{item.detail}</span>
-            <Arrow external />
-          </a>
-        ))}
-        <div className="grant-attribution" aria-label="Grant program and administrator">
-          <span className="grant-attribution-label">Grant program</span>
-          <a href="https://www.mercatus.org/emergent-ventures" target="_blank" rel="noreferrer" aria-label="Emergent Ventures official page (opens in a new tab)">
-            <Brand name="emergent">Emergent Ventures</Brand>
-          </a>
-          <span className="grant-attribution-separator" aria-hidden="true">·</span>
-          <span className="grant-attribution-label">Administered by</span>
-          <a href="https://www.mercatus.org/" target="_blank" rel="noreferrer" aria-label="Mercatus Center official page (opens in a new tab)">
-            <Brand name="mercatus">Mercatus Center</Brand>
-          </a>
-        </div>
+      <section className="highlights" aria-label="Selected work and recognition">
+        <a className="highlight" href="/projects/orca">
+          <strong>ORCA</strong>
+          <span className="highlight-detail">11,000+ users before its technology acquisition</span>
+          <Arrow />
+        </a>
+        <a className="highlight" href="/projects/robowars">
+          <strong>Battle of Robots</strong>
+          <span className="highlight-detail">Winner, Russia · 1.5 kg category</span>
+          <Arrow />
+        </a>
+        <a className="highlight" href="/work#recognition">
+          <strong>Uniform2Unicorn</strong>
+          <span className="highlight-detail">1st place among 3,500+ applicants</span>
+          <Arrow />
+        </a>
         <a className="quiet-link background-link" href="/work">
-          Work & background <Arrow />
+          Experience & recognition <Arrow />
         </a>
       </section>
       <section className="home-vivacity">
@@ -239,8 +228,8 @@ function Home() {
         </div>
         <p className="section-description">
           <CompanyText>
-            A runtime where agents can act on a world, branch its future, and
-            check the outcome.
+            I’m building virtual labs for AI agents to test hypotheses about
+            the physical world, starting with industrial robotics.
           </CompanyText>
         </p>
         <OrbitSimulation compact />
@@ -257,9 +246,6 @@ function Home() {
         <a className="text-link" href="/vivacity#agent-run">
           Run the short agent example <Arrow />
         </a>
-        <a className="text-link" href="/vivacity/brief">
-          Investor brief <Arrow />
-        </a>
       </section>
       <section className="home-projects">
         <div className="section-title">
@@ -269,30 +255,18 @@ function Home() {
           </a>
         </div>
         <div className="selected-grid">
-          {["robowars", "osiris"].map((slug) => {
+          {["orca", "robowars"].map((slug) => {
             const p = projects.find((item) => item.slug === slug);
             return (
-              <a
-                className="selected-project"
-                key={slug}
-                href={`/projects/${slug}`}
-              >
+              <a className="selected-project" key={slug} href={`/projects/${slug}`}>
                 {p.image && <div className="project-image">
-                  <img
-                    src={p.image}
-                    alt={p.alt}
-                    loading="lazy"
-                    width="720"
-                    height="450"
-                  />
+                  <img src={p.image} alt={p.alt} loading="lazy" width="720" height="450" />
                 </div>}
                 <div className="project-title">
                   <h3>{p.title}</h3>
                   <Arrow />
                 </div>
-                <p>
-                  <CompanyText>{p.summary}</CompanyText>
-                </p>
+                <p><CompanyText>{p.summary}</CompanyText></p>
               </a>
             );
           })}
@@ -306,15 +280,9 @@ function Home() {
           </a>
         </div>
         {posts
-          .filter((p) =>
-            ["text-diffusion-hindi", "osiris-camera-ingest"].includes(p.slug),
-          )
+          .filter((p) => ["text-diffusion-hindi", "osiris-camera-ingest"].includes(p.slug))
           .map((post) => (
-            <a
-              className="note-row"
-              href={`/writing/${post.slug}`}
-              key={post.slug}
-            >
+            <a className="note-row" href={`/writing/${post.slug}`} key={post.slug}>
               <span>{post.title}</span>
               <span className="mono">
                 {post.year}
@@ -326,8 +294,7 @@ function Home() {
       <p className="closing-note">
         <CompanyText>
           If you’re working on simulation, embodied intelligence, or something
-          difficult in between,{" "}
-          <a href={site.emailUrl}>I’d like to hear about it.</a>
+          difficult in between, <a href={site.emailUrl}>I’d like to hear about it.</a>
         </CompanyText>
       </p>
       <div className="contact-links">
@@ -372,8 +339,8 @@ function Vivacity() {
       >
         <p>
           <CompanyText>
-            Simulation infrastructure for agents that need to reason about what
-            happens next.
+            Virtual labs where AI agents test hypotheses about the physical
+            world, starting with industrial robotics.
           </CompanyText>
         </p>
       </PageHeader>
@@ -382,33 +349,35 @@ function Vivacity() {
         <a href="#agent-run">
           Run the example <Arrow />
         </a>
-        <a href="/vivacity/brief">
-          Investor brief <Arrow />
+        <a href="#traction">
+          Early progress <Arrow />
         </a>
       </div>
       <article className="article-body">
         <section>
-          <h2>A world an agent can act on</h2>
+          <h2>Experiments for industrial robotics</h2>
           <p>
             <CompanyText>
-              I’m building Vivacity with Aditya Bhatia and Pavitra Kushwaha.
-              We’re working on the execution layer between an agent and the
-              environments it needs to reason about.
+              An agent can investigate why a robot fails, change conditions
+              such as payload or friction, run alternative movements in
+              simulation, and compare predictions with measurements from
+              hardware. We’re building this with Aditya Bhatia and Pavitra
+              Kushwaha.
             </CompanyText>
           </p>
           <p>
             <CompanyText>
-              The runtime gives an agent a persistent world: inspect its state,
-              apply an action, simulate forward, fork alternatives, verify
-              constraints, and commit a branch. Different domains can use
-              different simulators behind that interface.
+              The beta preserves experiment state so a team can compare runs
+              without rebuilding the setup each time. Our next step is more
+              autonomous failure investigation, validated against physical
+              hardware.
             </CompanyText>
           </p>
           <p>
             <CompanyText>
-              My focus is research and simulation infrastructure. The technical
-              surface spans reasoning stacks, discrete diffusion, and the
-              representation of state through an execution.
+              The starting point is practical: a robot task, variables the team
+              can change, and a way to compare what the simulation predicted
+              with what the hardware did.
             </CompanyText>
           </p>
         </section>
@@ -447,6 +416,20 @@ if report.passed:
             <CompanyText>
               Conceptual interface based on Vivacity’s public runtime contract.
             </CompanyText>
+          </p>
+        </section>
+      </article>
+      <article className="article-body">
+        <section id="traction">
+          <h2>Early progress</h2>
+          <p className="work-role">YC application / company-reported</p>
+          <p>
+            The application describes subscription use, a separate pay-as-you-go
+            experiment, and a signed letter of intent.
+          </p>
+          <p>
+            Customer counts and financial details are kept private. The LOI
+            counterparty is not named.
           </p>
         </section>
       </article>
@@ -582,17 +565,16 @@ if report.passed:
           <h2>Working on the runtime</h2>
           <p>
             <CompanyText>
-              Vivacity is taking design-partner conversations with teams
-              building agents, robotics, scientific tools, and autonomy. The
-              useful starting point is a real environment, the actions an agent
-              should take, and the checks that make those actions acceptable.
+              The next product step is more autonomous investigation of robot
+              failures, with simulation results compared against physical
+              hardware.
             </CompanyText>
           </p>
           <External
             href={site.vivacityDemo}
             className="text-link"
           >
-            Talk to the team
+            Open the public workspace
           </External>
         </section>
         <aside className="sources">
@@ -634,7 +616,7 @@ function ProjectIndex() {
       </PageHeader>
       <a className="vivacity-index-link" href="/vivacity">
         <Brand name="vivacity">Vivacity</Brand>
-        <span>Simulation runtime for AI agents</span>
+        <span>Virtual labs for industrial robotics</span>
         <Arrow />
       </a>
       <div className="project-tools">
@@ -707,7 +689,7 @@ function ProjectIndex() {
         <h2>Earlier experiments</h2>
         <p>
           <CompanyText>
-            ORCA, D2AR, ORBIS 2045, LumenSeed, and ClusterOrch-Gym.
+            D2AR and LumenSeed.
           </CompanyText>
         </p>
         <External href={site.github}>More on GitHub</External>
@@ -796,96 +778,6 @@ function ProjectPage({ project: p }) {
         <div className="article-end">
           <a href="/projects">← All projects</a>
         </div>
-      </article>
-    </>
-  );
-}
-
-function InvestorBrief() {
-  return (
-    <>
-      <PageHeader
-        back="/vivacity"
-        backLabel="Vivacity"
-        title="Investor brief"
-        meta="Vivacity / October 2026 / one-page overview"
-      >
-        <p>
-          <CompanyText>
-            Simulation infrastructure for agents that need to reason about what
-            happens next.
-          </CompanyText>
-        </p>
-      </PageHeader>
-      <article className="article-body investor-brief">
-        <section>
-          <p className="brief-status mono">FIRST WEDGE / HYPOTHESIS TO VALIDATE</p>
-          <h2>Start with teams building agents for simulated robotics.</h2>
-          <p>
-            The hypothesis: these teams currently stitch an agent to a simulator,
-            write one-off state and replay tooling, then build task-specific
-            checks around it. Vivacity aims to give each run one inspectable
-            lineage: parent world → action → alternative branches → domain checks
-            → committed state and replay.
-          </p>
-          <p className="brief-caveat">
-            This wedge and workflow description are a starting hypothesis, not a
-            completed customer study or validated market claim.
-          </p>
-        </section>
-        <section>
-          <p className="brief-status mono">CURRENT STATE / EVIDENCE</p>
-          <h2>A working browser explainer; production integration is not claimed.</h2>
-          <p>
-            The public portfolio model runs deterministic two-body physics in
-            the browser. It applies an action, compares branches, checks energy
-            and surface clearance, commits a passing branch, replays its states,
-            and exports a trace. The short agent-policy example is explicitly
-            illustrative and does not call an LLM or the production API.
-          </p>
-          <p>
-            Next product proof point: one design partner completes its own
-            simulator-backed task from initial state through action, branching,
-            domain checks, commit, and reproducible replay. Measure setup time,
-            replay success, and where the workflow fails. This is a target, not a
-            completed milestone.
-          </p>
-        </section>
-        <section className="brief-traction">
-          <p className="brief-status mono">TRACTION / KEEPING THE CATEGORIES SEPARATE</p>
-          <h2>A $10,000 grant, not investment or customer revenue.</h2>
-          <p>
-            Emergent Ventures awarded a $10,000 grant to build Vivacity; the
-            program is administered by the Mercatus Center. It is grant support,
-            not equity investment, a customer contract, or usage traction.
-          </p>
-          <p>
-            No dated user, pilot, or revenue figures are claimed on this brief.
-            Design-partner conversations are the next evidence to turn into
-            measured product usage.
-          </p>
-          <div className="brief-grant-links">
-            <a href="https://www.mercatus.org/emergent-ventures" target="_blank" rel="noreferrer">
-              <Brand name="emergent">Emergent Ventures</Brand>
-              <span>Grant program ↗</span>
-            </a>
-            <a href="https://www.mercatus.org/" target="_blank" rel="noreferrer">
-              <Brand name="mercatus">Mercatus Center</Brand>
-              <span>Program administrator ↗</span>
-            </a>
-          </div>
-        </section>
-        <section className="brief-contact">
-          <p className="brief-status mono">NEXT CONVERSATION</p>
-          <h2>Bring us a real environment and a decision your agent needs to make.</h2>
-          <p>
-            We’re looking for design partners who can help test the first
-            simulator-backed workflow and define the checks that matter.
-          </p>
-          <a className="text-link" href={`mailto:${site.email}?subject=Vivacity%20design%20partner%20conversation`}>
-            Contact the Vivacity team <span aria-hidden="true">→</span>
-          </a>
-        </section>
       </article>
     </>
   );
@@ -1006,148 +898,53 @@ function Research() {
 function Work() {
   return (
     <>
-      <PageHeader title="Work & background">
+      <PageHeader title="Experience">
         <p>
           <CompanyText>
-            AI research, open-source systems, and hardware.
+            Building products, studying systems, and competing with robots.
           </CompanyText>
         </p>
       </PageHeader>
       <article className="article-body work-body">
-        <section className="work-opening">
-          <h2>the work has one thread</h2>
-          <p>
-            most of this started where a clean idea runs into something that
-            refuses to behave. in robowars, that was an 8 kg machine meeting an
-            arena wall at IIT Bombay. in research at IIT Kanpur, it was Hindi
-            getting broken apart by tokenizers trained for English. in ARGUS,
-            it was live video feeds, timestamp drift, and browser garbage
-            collection deciding whether a map could stay smooth.
+        {workHistory.map((item) => (
+          <section key={item.organization}>
+            <h2>
+              {item.href ? <a href={item.href}>{item.organization}</a> : item.organization}
+            </h2>
+            <p className="work-role">
+              <CompanyText>{item.role} / {item.period}</CompanyText>
+            </p>
+            <p><CompanyText>{item.description}</CompanyText></p>
+            {item.confidential && (
+              <p className="work-role">Further technical details are confidential.</p>
+            )}
+          </section>
+        ))}
+        <section id="recognition">
+          <h2>Recognition</h2>
+          {recognition.map((item) => {
+            const label = item.logo ? <Brand name={item.logo}>{item.title}</Brand> : item.title;
+            const title = item.href ? (
+              item.href.startsWith("/") ? (
+                <a href={item.href}>{label}</a>
+              ) : (
+                <a href={item.href} target="_blank" rel="noreferrer">{label}</a>
+              )
+            ) : label;
+            return (
+              <p key={`${item.title}-${item.detail}`}>
+                {title}: <CompanyText>{item.detail}</CompanyText>
+              </p>
+            );
+          })}
+          <p className="caption">
+            Grant support is recognition and is separate from company revenue.
           </p>
-          <p>
-            the settings changed, but the work kept pulling in the same
-            direction. robotics with Google DeepMind. bare-metal firmware for
-            an Anduril project that I cannot write much about. an Inflection
-            grant. then back to the less photogenic part: workers, buffers,
-            sensors, power budgets, and things that need to keep working after
-            the demo ends.
-          </p>
-          <p>
-            Vivacity is where those threads meet. I am building it as a system
-            where agents can act on a world, branch what happens next, and
-            check the result. still early. still being built. but it is the
-            closest thing here to the work I want to keep doing.
-          </p>
-        </section>
-        <section id="deepmind">
-          <h2>
-            <Brand name="deepmind">Google DeepMind</Brand>
-          </h2>
-          <p className="work-role">
-            <CompanyText>Robotics</CompanyText>
-          </p>
-          <p>
-            <CompanyText>Worked with Google DeepMind on robotics.</CompanyText>
-          </p>
-          <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
-            <a className="text-link" href="/work/deepmind">
-              read more <Arrow />
-            </a>
-            <External href="https://deepmind.google/">site</External>
-          </div>
-        </section>
-        <section id="anduril">
-          <h2>
-            <Brand name="anduril">Anduril</Brand>
-          </h2>
-          <p className="work-role">
-            <CompanyText>Bare-metal firmware</CompanyText>
-          </p>
-          <p>
-            <CompanyText>
-              Built firmware for an Anduril project. The project details are
-              redacted.
-            </CompanyText>
-          </p>
-          <div className="redacted-line" aria-label="Project details redacted" style={{ marginBottom: "16px" }}>
-            <span aria-hidden="true">████████ ████████ █████</span>
-            <code>REDACTED</code>
-          </div>
-          <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
-            <a className="text-link" href="/work/anduril">
-              read more <Arrow />
-            </a>
-          </div>
-        </section>
-        <section id="inflection">
-          <h2>
-            <Brand name="inflection">Inflection</Brand>
-          </h2>
-          <p className="work-role">
-            <CompanyText>Grant recipient</CompanyText>
-          </p>
-          <p>
-            <CompanyText>Received an Inflection grant.</CompanyText>
-          </p>
-          <div style={{ display: "flex", gap: "16px", alignItems: "center", marginTop: "16px" }}>
-            <a className="text-link" href="/work/inflection">
-              read more <Arrow />
-            </a>
-          </div>
-        </section>
-        <section>
-          <h2>
-            <Brand name="iitb">IIT Bombay</Brand>
-          </h2>
-          <p className="work-role">
-            <CompanyText>International Robowars / 2025</CompanyText>
-          </p>
-          <p>
-            <CompanyText>Winner of the 8 kg category.</CompanyText>
-          </p>
-          <a className="text-link" href="/projects/robowars">
-            See the robots <Arrow />
-          </a>
-        </section>
-        <section>
-          <h2>Currently</h2>
-          <p>
-            <CompanyText>
-              Founder & CTO at <a href="/vivacity">Vivacity</a>. Research Fellow
-              at <a href="/research">IIT Kanpur</a>. Co-founder of{" "}
-              <a href="/projects/byteforge">ByteForge</a>.
-            </CompanyText>
-          </p>
-          <p>
-            <CompanyText>
-              I’ve also worked on video infrastructure at Prolearn in Bangalore.
-            </CompanyText>
-          </p>
-        </section>
-        <section>
-          <h2>A little further back</h2>
-          <p>
-            <CompanyText>
-              I started with a Scratch game during lockdown. My brother
-              introduced me to Python, then web development gave way to
-              robotics, and robotics led me into AI.
-            </CompanyText>
-          </p>
-          <p>
-            <CompanyText>
-              I’m 16. Outside work, I play tennis and spend too much time taking
-              software apart to understand how it works.
-            </CompanyText>
-          </p>
-          <a className="text-link" href="/writing/the-first-thing-i-built">
-            The first thing I built <Arrow />
-          </a>
         </section>
       </article>
     </>
   );
 }
-
 function Writing({ activePosts }) {
   const orderedPosts = [...activePosts].sort((a, b) => {
     if (a.slug === "byteforge-execron-1") return -1;
@@ -1562,47 +1359,6 @@ function Post({ post }) {
   );
 }
 
-function WorkNote({ note }) {
-  return (
-    <>
-      <PageHeader
-        back="/work"
-        backLabel="Work"
-        title={<span style={{ textTransform: "lowercase", fontFamily: "var(--font-serif)", fontWeight: "normal" }}>{note.title}</span>}
-        meta={`${note.date} · ${note.role}`}
-      >
-        <p style={{ fontStyle: "italic", opacity: 0.8 }}>
-          <CompanyText>{note.subtitle}</CompanyText>
-        </p>
-        <p className="mono" style={{ fontSize: "0.85rem", opacity: 0.6, marginTop: "2rem" }}>
-          {note.views ? <>{note.views} · </> : null}<a href={site.emailUrl} style={{ textDecoration: "underline", color: "inherit" }}>leave a note →</a>
-        </p>
-      </PageHeader>
-      {note.organizations && (
-        <nav className="grant-organizations" aria-label="Grant organizations">
-          {note.organizations.map((organization) => (
-            <a key={organization.name} href={organization.href} target="_blank" rel="noreferrer" aria-label={`${organization.name} (opens in a new tab)`}>
-              <Brand name={organization.logo}>{organization.name}</Brand>
-              <span className="grant-organization-caption">Official program site ↗</span>
-            </a>
-          ))}
-        </nav>
-      )}
-      <article className="article-body">
-        {note.body.map((paragraph, i) => (
-          <p key={i}>
-            <CompanyText>{paragraph}</CompanyText>
-          </p>
-        ))}
-        <div className="article-end">
-          <a href="/work">← Back to work</a>
-        </div>
-      </article>
-    </>
-  );
-}
-
-
 export default function PortfolioApp({
   path = typeof window === "undefined"
     ? "/"
@@ -1630,11 +1386,9 @@ export default function PortfolioApp({
   const livePost = liveSlug ? activePosts.find((p) => p.slug === liveSlug) : null;
   const project = projects.find((p) => path === `/projects/${p.slug}`);
   const post = activePosts.find((p) => path === `/writing/${p.slug}`) || livePost;
-  const workNote = workNotes.find((n) => path === `/work/${n.slug}`);
   const pages = {
     "/": <Home />,
     "/vivacity": <Vivacity />,
-    "/vivacity/brief": <InvestorBrief />,
     "/projects": <ProjectIndex />,
     "/research": <Research />,
     "/work": <Work />,
@@ -1657,8 +1411,6 @@ export default function PortfolioApp({
       </PageHeader>
       {writingStatus === "error" && <button type="button" onClick={() => window.location.reload()}>Try again</button>}
     </>
-  ) : workNote ? (
-    <WorkNote note={workNote} />
   ) : (
     pages[path] || (
       <>

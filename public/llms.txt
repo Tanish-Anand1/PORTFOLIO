@@ -1,18 +1,50 @@
 # Tanish Anand
 
-16. Co-founder and CTO of Vivacity. Research Fellow at IIT Kanpur.
+Founder, engineer, and robot builder. This site documents Tanish Anand's experience, projects, research, and writing.
 
-Vivacity is building a simulation runtime for AI agents: persistent world state, actions, branching, simulation routing, verification, and commit. The portfolio includes an independent browser-based two-body simulation illustrating that loop.
+## Start here
 
-- [Vivacity](https://tanishanand.com/vivacity)
-- [Projects](https://tanishanand.com/projects)
-- [Research](https://tanishanand.com/research)
-- [Work](https://tanishanand.com/work)
-- [Writing](https://tanishanand.com/writing)
+- [Homepage](https://tanishanand.com/): personal introduction and selected work
+- [Experience](https://tanishanand.com/work): dated roles and recognition
+- [Projects](https://tanishanand.com/projects): project index
+- [Vivacity](https://tanishanand.com/vivacity): current work, use case, and application-reported progress
+- [Research](https://tanishanand.com/research): research context and references
+- [Writing](https://tanishanand.com/writing): notes and essays
+- [Resume](https://tanishanand.com/Tanish_Anand_Resume.txt)
 
-Project archive: Robowars, ARGUS, AIRIS, EduCore, PhysicsGPT, ComplianceGuard, Anti-Sleep Pilot, ByteForge.
-Contact: tanishanand@paxus.in
+## Selected work
 
-Book a call: https://cal.com/tanishanand
+- ORCA: Android agent for WhatsApp and Telegram that reached 11,000+ users before its technology was acquired.
+- Robowars: winner in the 1.5 kg category at Battle of Robots, Russia (2024), and the 8 kg category at IIT Bombay International Robowars (2025).
+- AIRIS: STM32F405 flight-computer firmware and sensor integration for rocket avionics.
+- ORBIS 2045: Raspberry Pi device running a local language model that controls Android through ADB.
+- Sudo: AI customer-discovery platform for public conversations on Hacker News, GitHub, and X. https://trysudo.in
+- WhoCodedMore: CLI measuring code contributions and AI token use, with local analysis and public leaderboards. https://whocodedmore.com
+- ClusterOrch-Gym: reinforcement-learning benchmark for diagnosing and recovering from distributed GPU training failures.
+- EduCore: solar-powered, offline AI learning-device project using Raspberry Pi and a quantized language model.
+- SYNORA: exploratory neuroscience research into representations of brain activity. It is not a validated system for decoding thoughts or mental imagery.
+
+## Experience
+
+Vivacity (Jul 2026 - present), ProLearn (Jun - Oct 2026), IIT Kanpur (Apr - Oct 2026), ORCA (Apr - Jul 2026), CD Projekt (Feb - May 2026), ByteForge (Sep 2025 - Sep 2026), Anduril Industries (Sep 2025 - Mar 2026), and Prixx Robotics (Jan 2024 - Aug 2025). See the Experience page for roles and context. Anduril technical details are confidential.
+
+## Recognition
+
+- Uniform2Unicorn: 1st place among 3,500+ applicants (2026).
+- Emergent Ventures: $10,000 grant to build Vivacity; the program is administered by the Mercatus Center.
+- odyssey.build: $15,000 grant.
+- MIT Battlecode: 1st runner-up.
+- IARC: winner (2025).
+- Battle of Robots, Russia: 1.5 kg category winner (2024).
+- IIT Bombay International Robowars: 8 kg category winner (2025).
+
+## Vivacity progress
+
+Vivacity builds virtual labs where AI agents test hypotheses about the physical world, starting with industrial robotics. The YC application describes company-reported product usage, a separate pay-as-you-go experiment, and a signed letter of intent. Customer counts and financial details are kept private, and the LOI counterparty is not named.
+## Contact
+
+Email: tanishanand@paxus.in
+GitHub: https://github.com/Tanish-Anand1
 X: https://x.com/sullaxive
 LinkedIn: https://linkedin.com/in/tanish-anand24
+Book a call: https://cal.com/tanishanand

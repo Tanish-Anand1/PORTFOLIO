@@ -12,6 +12,13 @@ const escape = (value) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+const redirectLabel = (destination) =>
+  destination
+    .split("#", 1)[0]
+    .split("/")
+    .filter(Boolean)
+    .at(-1)
+    ?.replaceAll("-", " ") || "home";
 try {
   const { render, routeList, privateRouteList, routeMeta, site } = await server.ssrLoadModule(
     "/src/portfolio/entry-server.jsx",
@@ -65,9 +72,12 @@ try {
   const redirects = JSON.parse(await readFile("vercel.json", "utf8")).redirects;
   for (const { source, destination } of redirects) {
     if (source.includes("(") || source.includes("*")) continue;
+    const label = redirectLabel(destination);
+    const redirectFile = resolve("dist", `.${source}.html`);
+    await mkdir(resolve(redirectFile, ".."), { recursive: true });
     await writeFile(
-      resolve("dist", `.${source}.html`),
-      `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0;url=${destination}"><link rel="canonical" href="${site.url}${destination}"><title>OSIRIS | Tanish Anand</title></head><body><a href="${destination}">Continue to OSIRIS</a></body></html>`,
+      redirectFile,
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0;url=${destination}"><link rel="canonical" href="${site.url}${destination}"><title>${escape(label)} | Tanish Anand</title></head><body><a href="${destination}">Continue to ${escape(label)}</a></body></html>`,
     );
   }
   console.log(`Prerendered ${routeList.length} public pages, ${privateRouteList.length} private page, and a 404 page.`);

@@ -1,35 +1,53 @@
 TANISH ANAND
-16. Founder & CTO of Vivacity. Research Fellow at IIT Kanpur.
+Founder, engineer, and robot builder
 Website: https://tanishanand.com/
 Email: tanishanand@paxus.in
 GitHub: https://github.com/Tanish-Anand1
 
-CURRENT
-Vivacity | Co-founder & CTO
-Simulation runtime for AI agents. Research and simulation infrastructure across persistent state, branching, backend routing, and verification.
+EXPERIENCE
+Vivacity | Co-founder & CTO | Jul 2026 - present
+Building virtual labs where AI agents test hypotheses about the physical world, starting with industrial robotics.
 
-IIT Kanpur | Research Fellow
-MPC and cryptography under Prof. Adithya Vadapalli. Work also includes discrete text diffusion and Hindi NLP.
+ProLearn | Founding Engineer | Jun - Oct 2026
+Developed AI video-generation pipelines for automated content production using diffusion models.
 
-SELECTED WORK
-Google DeepMind | Robotics work
-Anduril | Bare-metal firmware project, details redacted
-Inflection | Grant recipient
-IIT Bombay | International Robowars 2025, 8 kg category winner
-Prolearn | Video pipeline engineering
+IIT Kanpur | AI Researcher | Apr - Oct 2026
+Worked with faculty on cryptography and diffusion architectures.
 
-PROJECTS
-ARGUS: WebGL geospatial interface and live-data ingestion.
-AIRIS: STM32F405 firmware and sensor-driver integration; hardware build in progress.
-EduCore: Offline learning-device project using quantized Phi-3 Mini on Raspberry Pi.
-PhysicsGPT: Offline physics tutor focused on the CBSE curriculum.
-ComplianceGuard: Claude-assisted review prototype.
-Anti-Sleep Pilot: Computer-vision hackathon prototype.
-ByteForge: Hardware and AI community, co-founded with Pavitra Kushwaha.
-Earlier experiments: ORCA, D2AR, ORBIS 2045, LumenSeed, ClusterOrch-Gym.
+ORCA | Co-founder & CTO | Apr - Jul 2026
+Built an Android agent for WhatsApp and Telegram that reached 11,000+ users before a technology acquisition.
+
+CD Projekt | Machine Learning Intern | Feb - May 2026
+Developed machine-learning infrastructure, neural networks, and reinforcement-learning systems for game events under performance constraints.
+
+ByteForge | Co-founder | Sep 2025 - Sep 2026
+Built a physical AI and technology community that served approximately 4,500 members.
+
+Anduril Industries | Firmware | Sep 2025 - Mar 2026
+Worked with a senior engineer on low-level drone firmware. Further technical details are confidential.
+
+Prixx Robotics | Lead Driver & Engineer | Jan 2024 - Aug 2025
+Won the 1.5 kg category at Battle of Robots, Russia.
+
+SELECTED PROJECTS
+Robowars: 1.5 kg category winner at Battle of Robots, Russia (2024); 8 kg category winner at IIT Bombay International Robowars (2025).
+AIRIS: STM32F405 flight-computer firmware and sensor integration for rocket avionics.
+ORBIS 2045: Raspberry Pi device running a local language model that controls Android through ADB.
+Sudo: AI customer-discovery platform for relevant public conversations on Hacker News, GitHub, and X. https://trysudo.in
+WhoCodedMore: CLI for measuring code contributions and AI token usage, with local analysis and public leaderboards. https://whocodedmore.com
+ClusterOrch-Gym: Reinforcement-learning benchmark for distributed GPU training failure recovery.
+EduCore: Solar-powered, offline AI learning-device project using Raspberry Pi and a quantized language model.
+SYNORA: Exploratory research into brain-signal representations; not a validated thought-decoding system.
+
+RECOGNITION
+Uniform2Unicorn: 1st place among 3,500+ applicants (2026).
+MIT Battlecode: 1st runner-up.
+IARC: Winner (2025).
+Emergent Ventures: $10,000 grant to build Vivacity.
+odyssey.build: $15,000 grant.
 
 SKILLS
-Python, TypeScript, React, Next.js, PyTorch, WebGL, MapLibre, OpenCV, Raspberry Pi, STM32, embedded systems, model quantization, simulation, and data pipelines.
+Python, TypeScript, React, Next.js, PyTorch, embedded systems, Android, reinforcement learning, robotics, and data pipelines.
 
 Book a call: https://cal.com/tanishanand
 X: https://x.com/sullaxive

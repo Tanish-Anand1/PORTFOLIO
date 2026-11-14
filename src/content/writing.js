@@ -8,8 +8,8 @@ export const writingPosts = [
     dateLabel: 'Bangalore diary · Day 1',
     dateISO: '2026-06-15',
     body: [
-      "getting selected for YC Startup School India gave me a reason to get to Bangalore. it did not magically give me money. Kanpur to Bangalore was going to cost around Rs. 25,000 to 30,000, and asking my parents for that much felt like a dumbass move when I did not even know what the trip would become.",
-      "Pavitra Kushwaha had sent me the application link in the first place. when I told him the situation, he was like, just come, we will figure it out. he covered the travel up front. my parents were okay once they knew the accommodation was handled and we had actual event invites. a month after the trip, I paid him back.",
+      "getting selected for YC Startup School India gave me a reason to get to Bangalore. the trip was a long way from a polished founder story: the plan was uncertain, the logistics were difficult, and I needed help to make it happen.",
+      "Pavitra Kushwaha had sent me the application link in the first place. when I told him the situation, he was like, just come, we will figure it out. his help got the trip moving, and we took a 32-hour train south.",
       "we took a 32-hour train. that is the part nobody puts in the founder story because it is not sexy. it is just long, loud, sweaty logistics and the occasional thought of, what the fuck are we doing? Bangalore did not owe us shit. we got there because we had a reason to be there, a co-founder who trusted the work, and enough stubbornness to make the trip happen.",
     ],
   },
@@ -23,8 +23,8 @@ export const writingPosts = [
     dateISO: '2026-06-16',
     body: [
       "I made it to the second round of Vibecon. the final was 18+, so we could not compete. fair enough. that changed the whole objective. we were not there to chase a leaderboard anymore. we were there to meet people, talk about what we were building, and see how the room actually worked.",
-      "we spoke to the staff, met builders who had been doing this way longer than us, and found people generous enough to share time, food, and advice. one conversation led to a pitch with a Z47 VC. we told him exactly how old we were and why we had come. he laughed and said we reminded him of his childhood. honestly, a good reaction to three teenagers showing up with way too much confidence.",
-      "Grad Capital later offered us $60,000 for 10% equity. we did not take it. it was a real moment, but giving away 10% that early did not feel right for us. the important bit was not the number. it was realizing that a conversation could be worth more than a train ticket, if you did not bullshit your way through it.",
+      "we spoke to the staff, met builders who had been doing this way longer than us, and found people generous enough to share time, food, and advice. one conversation led to a pitch with a Z47 VC. we explained what we were building and why we had come. he laughed and shared a story from his own childhood. the conversation mattered more than the room around it.",
+      "we left with a clearer sense of what people wanted to understand: the problem, who had it, and what we had learned by trying to solve it. the useful part was realizing that a direct conversation could change what we chose to build next.",
     ],
   },
   {
@@ -36,7 +36,7 @@ export const writingPosts = [
     dateLabel: 'Bangalore diary · Day 3',
     dateISO: '2026-06-17',
     body: [
-      "we came back home because school tests were still a thing. the contrast was funny as hell: one week we were in Bangalore trying to explain a startup to strangers, the next we were back in Kanpur with coursework and deadlines.",
+      "we came back to Kanpur with more work to do. the contrast was funny as hell: one week we were in Bangalore explaining a startup to strangers, the next we were home turning those conversations into product questions.",
       "people knew about the conversations, the YC credits, and the Grad Capital offer. they encouraged us, which was nice, but encouragement only matters when it turns into work. around then we met Aditya Bhatia, who became our third co-founder.",
       "the team changed immediately. Pavitra was the original push to apply. Aditya brought another builder's way of looking at the problem. three people do not automatically make a company, obviously, but they do make it harder to vanish when the build gets hard and everyone is tired as fuck.",
     ],
@@ -50,7 +50,7 @@ export const writingPosts = [
     dateLabel: 'Bangalore diary · Day 4',
     dateISO: '2026-06-18',
     body: [
-      "we became research fellows at IIT Kanpur while we were still balancing school and travel. it was a useful slap in the face. research does not give a shit how excited you are about an idea. it asks whether the result holds up.",
+      "we became research fellows at IIT Kanpur. it was a useful slap in the face. research does not give a shit how excited you are about an idea. it asks whether the result holds up.",
       "we also got an incubation offer from SIIC at IIT Kanpur. it was serious, and turning it down was not us acting like we were too cool for it. we wanted to keep building toward Silicon Valley and YC, even though that path was obviously less certain.",
       "that sounds clean when I write it now. at the time it felt like picking between something concrete and something much bigger but blurry as fuck. we picked the blurry one.",
     ],
@@ -136,7 +136,7 @@ export const writingPosts = [
     body: [
       "there were two days when money was so tight that we worked outside a Shell petrol pump while we waited for a transfer. laptops open, snacks rationed, trying to look less broke than we were. very founder-core, very dumbass.",
       "it was not some heroic founder moment. it was a logistics fuck-up with a good story attached. the only useful thing to do was keep working, make the next call, and stop pretending momentum fixes normal-life problems.",
-      "in July, I dropped out of school. by then the trip we had planned for seven to ten days had turned into 25, and the normal plan was already not fitting anymore. we came back with sharper product questions, a stronger team, and a much more practical idea of what it costs to keep showing up.",
+      "by the end, the trip we had planned for seven to ten days had turned into 25, and the original plan no longer fit. we came back with sharper product questions, a stronger team, and a much more practical idea of what it costs to keep showing up.",
     ],
   },
   {
@@ -148,11 +148,11 @@ export const writingPosts = [
     dateLabel: 'Aug 2026',
     dateISO: '2026-08-25',
     body: [
-      'i got my first laptop in class 3, right in the middle of covid. the first thing i built was a scratch game inspired by contra, followed by a car racing game. then i was invited to become a scratchster. lockdown had given me a new identity: someone who could make things.',
-      'my brother showed me a codewithharry video about jarvis, then opened pycharm and built a calculator in python. by class 6, i had finished a class 11 python book. python led to web development, and i became the first student from my school to win a hackathon for it.',
+      'i got my first laptop in the middle of covid. the first thing i built was a scratch game inspired by contra, followed by a car racing game. then i was invited to become a scratchster. lockdown had given me a new identity: someone who could make things.',
+      'my brother showed me a codewithharry video about jarvis, then opened pycharm and built a calculator in python. python led to web development, and i won a hackathon with a web project.',
       'a fellow teacher introduced me to robotics. that moved building off the screen and into motors, batteries, friction, bad connections, and consequences. i entered robowars and won multiple competitions, including international events at iit bombay and iit kanpur.',
       'the robots were never perfect. they were repaired between rounds, redesigned after losses, and carried into arenas with a mixture of confidence and panic. that was where i learned to love the messy version of engineering: the kind that has to survive contact with reality.',
-      'eventually i moved into ai and machine learning. the medium changed, but the instinct stayed the same: learn the system, build the thing, test it in public, and make it useful. that thread runs through vivacity, ARGUS, my research at iit kanpur, and the systems i am building at prolearn.',
+      'eventually i moved into ai and machine learning. the medium changed, but the instinct stayed the same: learn the system, build the thing, test it in public, and make it useful. that thread runs through Vivacity, ORCA, my research at IIT Kanpur, and the systems i worked on at ProLearn.',
       'the story is not really about choosing between games, web development, robotics, and ai. it is about finding the next medium that lets me build something more ambitious. the laptop was the beginning. everything since then has been an attempt to see what else i can make.',
     ],
     media: {
