@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { routeList, routeMeta, site, posts, projects } from "../src/portfolio/content.js";
+import { routeList, routeMeta, site, posts, projects, researchLinks, vivacityLead } from "../src/portfolio/content.js";
 
 const base = (process.argv[2] || "http://127.0.0.1:4280").replace(/\/$/, "");
 const retired = JSON.parse(await readFile("vercel.json", "utf8")).redirects
   .filter((rule) => !rule.has)
   .map(({ source, destination }) => [source.replace(":slug", "bangalore-day-5"), destination.replace(":slug", "bangalore-day-5")]);
-const heldCopy = /Against the whole world|Aditya Bhatia \(CEO\)|Run a payload experiment|api\/payload-experiment|\b(?:MRR|design partners?|paying (?:customer |subscribing )?teams?)\b|11\.7x|\$1\.5K|\$15K|Battle of Robo|(?:1\.5|8) kg.{0,24}winner|youngest in category|atanish920@gmail\.com|tanishanand@paxus\.in|tanish\.gg/i;
+const heldCopy = /\$\s?6(?:\.5K|,500)|Aditya Bhatia \(CEO\)|Run a payload experiment|api\/payload-experiment|\b(?:MRR|design partners?|paying (?:customer |subscribing )?teams?)\b|11\.7x|\$1\.5K|\$15K|Battle of Robo|(?:1\.5|8) kg.{0,24}winner|youngest in category|atanish920@gmail\.com|tanishanand@paxus\.in|tanish\.gg/i;
 const pages = new Map();
 const assets = new Set();
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -35,10 +35,14 @@ for (const route of routeList) {
 for (const src of assets) assert.equal((await fetch(base + src, { method: "HEAD" })).status, 200, src);
 
 const home = pages.get("/").replaceAll("<!-- -->", "");
-for (const item of ["Experiences", "Anduril", "Prixx Robotics", "/brands/prixx.png", "/story/prixx-rudra.webp", "$6.5K", "$11K", "Why we started Vivacity", "What ORCA taught me about agents that act"]) {
+for (const item of ["Experiences", "Anduril", "Prixx Robotics", "/brands/prixx.png", "/story/prixx-rudra.webp", "$11K", "Why we started Vivacity", "What ORCA taught me about agents that act"]) {
   assert.ok(home.includes(item), `Homepage is missing ${item}`);
 }
 assert.doesNotMatch(home, /ProLearn|ByteForge|Orbital trajectory simulation/);
+assert.match(home, /<\/h1><p class="intro-signature">Against the whole world\.<\/p><p class="intro-lead">I’m 16,/);
+const vivacity = pages.get("/vivacity");
+assert.ok(vivacity.includes(vivacityLead) && vivacity.includes(`href="${researchLinks.doi}"`));
+assert.doesNotMatch(vivacity, /payload|pay-as-you-go/i);
 const work = pages.get("/work");
 for (const item of ["ProLearn", "ByteForge", "Anduril", "ORCA", "Prixx Robotics", "Recognition", "Programs &amp; selections", "10.5281/zenodo.24635552"]) {
   assert.ok(work.includes(item), `Experiences is missing ${item}`);

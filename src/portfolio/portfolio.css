@@ -166,6 +166,11 @@ pre,
 .name-period {
   color: var(--accent);
 }
+.intro-signature {
+  margin: -8px 0 24px;
+  color: var(--muted);
+  font-style: italic;
+}
 .intro-lead {
   font-size: 20px;
   line-height: 1.7;

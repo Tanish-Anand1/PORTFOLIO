@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import OrbitSimulation from "./OrbitSimulation.jsx";
-import { site, projects, posts, workHistory, homepageExperience, recognition, programs, researchLinks, routeMeta, vivacityLead, payAsYouGo } from "./content.js";
+import { site, projects, posts, workHistory, homepageExperience, recognition, programs, researchLinks, routeMeta, vivacityLead } from "./content.js";
 import { Brand, CompanyText } from "./Brand.jsx";
 
 const emptyWriterContent = { posts: [], deletedSlugs: [], updatedAt: null };
@@ -174,9 +174,9 @@ function Home() {
     <>
       <section className="intro">
         <h1>Tanish Anand<span className="name-period">.</span></h1>
+        <p className="intro-signature">Against the whole world.</p>
         <p className="intro-lead">I’m 16, based in Bengaluru, and co-founder and CTO of <a href="/vivacity"><Brand name="vivacity">Vivacity</Brand></a>.</p>
         <p className="intro-secondary">{vivacityLead}</p>
-        <p className="intro-secondary">{payAsYouGo}</p>
       </section>
       <section id="background" className="highlights" aria-labelledby="background-title">
         <div className="section-title">
@@ -239,7 +239,7 @@ function ExperimentLoop() {
   return (
     <section>
       <h2>How a team runs an experiment</h2>
-      <p>Register a robot. Pick a variable to test, such as payload or friction. State a hypothesis and commit a prediction before the run.</p>
+      <p>Register a robot. Pick a variable to test. State a hypothesis and commit a prediction before the run.</p>
       <p>Run competing probes in simulation, then grade each prediction against its trace. Collect hardware measurements later and evaluate them separately.</p>
     </section>
   );
@@ -255,10 +255,18 @@ function Vivacity() {
         <External href={site.vivacity}>Visit tryvivacity.com</External>
       </div>
       <article className="article-body">
+        <section>
+          <h2>From a robot failure to a test</h2>
+          <p>When a robot fails a task, the team has to decide what to test first. Vivacity gives an AI agent a virtual lab to change one condition at a time and record what happens. We’re starting with industrial robotics.</p>
+        </section>
         <ExperimentLoop />
         <section>
-          <h2>Pay-as-you-go</h2>
-          <p>{payAsYouGo}</p>
+          <h2>What comes next</h2>
+          <p>We’re working toward agents that can investigate failures on their own, choose the next test, and leave a trace of how they reached a conclusion. In the long run, we want that same loop to support scientific discovery.</p>
+        </section>
+        <section>
+          <h2>Research artefacts</h2>
+          <p>See the code and data on <a href={researchLinks.github}>GitHub</a> or open <a href={researchLinks.doi}>DOI 10.5281/zenodo.24635552</a>.</p>
         </section>
       </article>
     </>

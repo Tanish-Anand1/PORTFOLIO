@@ -8,9 +8,9 @@ Co-founder and CTO of Vivacity, based in Bengaluru. Vivacity builds virtual labs
 - [Writing](https://tanishanand.com/writing)
 - [Resume](https://tanishanand.com/Tanish_Anand_Resume.txt)
 
-## Vivacity usage
+## Vivacity research
 
-Vivacity reports about $6.5K in pay-as-you-go revenue from teams. Tanish is an Emergent Ventures fellow with an $11K grant to build Vivacity.
+Tanish is an Emergent Ventures fellow with an $11K grant to build Vivacity. Research artefacts are available on [GitHub](https://github.com/Vivacity-Super-Intelligence/vivacity-research-artifacts) and at [DOI 10.5281/zenodo.24635552](https://doi.org/10.5281/zenodo.24635552).
 
 ## Contact
 

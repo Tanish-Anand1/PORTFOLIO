@@ -33,7 +33,6 @@ export const researchLinks = {
   doi: "https://doi.org/10.5281/zenodo.24635552",
 };
 
-export const payAsYouGo = "Vivacity reports about $6.5K in pay-as-you-go revenue from teams.";
 export const homepageExperience = ["emergent-ventures", "anduril", "cd-projekt-red", "prixx-robotics", "iit-kanpur"];
 
 export const workHistory = [
