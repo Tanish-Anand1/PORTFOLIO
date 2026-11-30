@@ -1,64 +1,17 @@
 TANISH ANAND
-Founder, engineer, and robot builder
+Co-founder and CTO of Vivacity | Bengaluru
 Website: https://tanishanand.com/
 Email: tanish@tryvivacity.com
-GitHub: https://github.com/Tanish-Anand1
 
-EXPERIENCE
-Emergent Ventures | Fellow | Oct 2026 - present
-Received a $10,000 grant to build Vivacity.
+VIVACITY
+We build virtual labs where AI agents help robotics teams test hypotheses about the physical world.
+Co-founders: Aditya Bhatia (CEO), Pavitra Kushwaha (CPO), and Tanish Anand (CTO).
+https://tryvivacity.com/
 
-Vivacity | Co-founder & CTO | Jul 2026 - present
-Building virtual labs where AI agents test hypotheses about the physical world, starting with industrial robotics.
-
-ProLearn | Founding Engineer | Jun - Oct 2026
-Developed AI video-generation pipelines for automated content production using diffusion models.
-
-IIT Kanpur | AI Researcher | Apr - Oct 2026
-Worked with faculty on cryptography and diffusion architectures.
-
-ORCA | Co-founder & CTO | Apr - Jul 2026
-Built an Android agent for WhatsApp and Telegram that reached 11,000+ users before a technology acquisition.
-
-CD Projekt Red | Machine Learning Intern | Feb - May 2026
-Developed machine-learning infrastructure, neural networks, and reinforcement-learning systems for game events under performance constraints.
-
-ByteForge | Co-founder | Sep 2025 - Sep 2026
-Built a physical AI and technology community of roughly 4,500 members, officially affiliated with Hack Club.
-
-Anduril Industries | Firmware | Sep 2025 - Mar 2026
-Worked with a senior engineer on low-level drone firmware. Further technical details are confidential.
-
-Prixx Robotics | Lead Driver & Engineer | Jan 2024 - Aug 2025
-Won the 1.5 kg category at Battle of Robots, Russia.
-
-SELECTED PROJECTS
-Robowars: 1.5 kg category winner at Battle of Robots, Russia (2024); 8 kg category winner at IIT Bombay International Robowars (2025).
-AIRIS: STM32F405 flight-computer firmware and sensor integration for rocket avionics.
-ORBIS 2045: Raspberry Pi device running a local language model that controls Android through ADB.
-Sudo: AI customer-discovery platform for relevant public conversations on Hacker News, GitHub, and X. https://trysudo.in
-WhoCodedMore: CLI for measuring code contributions and AI token usage, with local analysis and public leaderboards. https://whocodedmore.com
-ClusterOrch-Gym: Reinforcement-learning benchmark for distributed GPU training failure recovery.
-EduCore: Solar-powered, offline AI learning-device project using Raspberry Pi and a quantized language model.
-SYNORA: Exploratory research into brain-signal representations; not a validated thought-decoding system.
-
-RECOGNITION
-Uniform2Unicorn: 1st place among 3,500+ applicants (2026).
-MIT Battlecode: 1st runner-up.
-IARC: Winner (2025).
-AIBOOMI and Agent Arena Bangalore: Winner (2026).
-International Olympiad in Artificial Intelligence: Mention (2025).
-International Computer Science Olympiad: 2nd place.
-Emergent Ventures Fellow: $10,000 grant to build Vivacity.
-odyssey.build: $15,000 grant.
-
-PROGRAMS
-Forge Residency; Invention by NoveltyHQ; YC Startup School India and Paris.
-Selected for Entrepreneurs First Winter 2027 and SIIC IIT Kanpur incubation; declined both.
-
-SKILLS
-Python, TypeScript, React, Next.js, PyTorch, embedded systems, Android, reinforcement learning, robotics, and data pipelines.
-
-Book a call: https://cal.com/tanishanand
-X: https://x.com/sullaxive
-LinkedIn: https://linkedin.com/in/tanish-anand24
+BACKGROUND
+CD Projekt RED | Worked on machine learning for in-game physics.
+IIT Kanpur | Researched diffusion models as a fellow.
+ProLearn | Founding engineer.
+Prixx Robotics | Lead engineer and driver.
+ByteForge | Co-founded a student technical community serving 4,500-plus participants.
+Emergent Ventures | Mercatus Center fellow. Received a $10K grant.

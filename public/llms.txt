@@ -1,60 +1,17 @@
 # Tanish Anand
 
-Founder, engineer, and robot builder. This site documents Tanish Anand's experience, projects, research, and writing.
+Co-founder and CTO of Vivacity, based in Bengaluru. Vivacity builds virtual labs where AI agents help robotics teams test hypotheses about the physical world. Aditya Bhatia (CEO), Pavitra Kushwaha (CPO), and Tanish Anand (CTO) co-founded Vivacity. All three write code.
 
-## Start here
-
-- [Homepage](https://tanishanand.com/): personal introduction and selected work
-- [Work & background](https://tanishanand.com/work): dated roles, recognition, and programs
-- [Projects](https://tanishanand.com/projects): project index
-- [Vivacity](https://tanishanand.com/vivacity): current work, use case, and company-reported traction
-- [Research](https://tanishanand.com/research): research context and references
-- [Writing](https://tanishanand.com/writing): notes and essays
+- [Vivacity](https://tryvivacity.com/)
+- [Run a payload experiment](https://tanishanand.com/#agent-run)
+- [Background](https://tanishanand.com/#background)
+- [Writing](https://tanishanand.com/writing)
 - [Resume](https://tanishanand.com/Tanish_Anand_Resume.txt)
 
-Signature line: “Against the whole world.”
-Homepage one-liner: “I’m 16, building Vivacity: virtual labs where AI agents test hypotheses against the physical world.”
+## Vivacity usage
 
-## Selected work
-
-- ORCA: Android agent for WhatsApp and Telegram that reached 11,000+ users before its technology was acquired.
-- Robowars: winner in the 1.5 kg category at Battle of Robots, Russia (2024), and the 8 kg category at IIT Bombay International Robowars (2025).
-- AIRIS: STM32F405 flight-computer firmware and sensor integration for rocket avionics.
-- ORBIS 2045: Raspberry Pi device running a local language model that controls Android through ADB.
-- Sudo: AI customer-discovery platform for public conversations on Hacker News, GitHub, and X. https://trysudo.in
-- WhoCodedMore: CLI measuring code contributions and AI token use, with local analysis and public leaderboards. https://whocodedmore.com
-- ClusterOrch-Gym: reinforcement-learning benchmark for diagnosing and recovering from distributed GPU training failures.
-- EduCore: solar-powered, offline AI learning device using Raspberry Pi and a quantized language model.
-- SYNORA: exploratory neuroscience research into representations of brain activity. It is not a validated system for decoding thoughts or mental imagery.
-- ByteForge: physical AI and technology community of roughly 4,500 members, officially affiliated with Hack Club.
-
-## Experience
-
-Emergent Ventures (Oct 2026 - present), Vivacity (Jul 2026 - present), ProLearn (Jun - Oct 2026), IIT Kanpur (Apr - Oct 2026), ORCA (Apr - Jul 2026), CD Projekt Red (Feb - May 2026), ByteForge (Sep 2025 - Sep 2026), Anduril Industries (Sep 2025 - Mar 2026), and Prixx Robotics (Jan 2024 - Aug 2025). See Work & background for roles and context. Anduril technical details are confidential.
-
-## Recognition and programs
-
-- Uniform2Unicorn: 1st place among 3,500+ applicants (2026).
-- Emergent Ventures: Fellow and $10,000 grant to build Vivacity; the program is administered by the Mercatus Center.
-- odyssey.build: $15,000 grant.
-- MIT Battlecode: 1st runner-up.
-- AIBOOMI and Agent Arena Bangalore: winner (2026).
-- IARC: winner (2025).
-- IOAI: mention (2025).
-- ICSO: 2nd place.
-- Battle of Robots, Russia: 1.5 kg category winner (2024).
-- IIT Bombay International Robowars: 8 kg category winner (2025).
-- Forge Residency; Invention by NoveltyHQ; YC Startup School India and Paris.
-- Selected for Entrepreneurs First Winter 2027 and SIIC IIT Kanpur incubation; declined both.
-
-## Vivacity progress
-
-Vivacity builds virtual labs where AI agents test hypotheses about the physical world, starting with industrial robotics. The company reports three paying customer teams, paid use through a separate pay-as-you-go experiment, and a signed letter of intent. Revenue, payment amounts, customer identities, and the LOI counterparty remain private.
+Vivacity reports that over 500 teams have tried the product, with more than 52,000 simulation hours and roughly 300,000 physics trials. 78% of trials were agent-initiated. The company reports about $6.5K in pay-as-you-go revenue. Simulation results describe the simulated task.
 
 ## Contact
 
 Email: tanish@tryvivacity.com
-GitHub: https://github.com/Tanish-Anand1
-X: https://x.com/sullaxive
-LinkedIn: https://linkedin.com/in/tanish-anand24
-Book a call: https://cal.com/tanishanand

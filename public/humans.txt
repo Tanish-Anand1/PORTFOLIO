@@ -1,18 +1,13 @@
 /* TEAM */
 Name: Tanish Anand
-Role: Founder, engineer, and robot builder
+Role: Co-founder and CTO of Vivacity
+Location: Bengaluru
 Site: https://tanishanand.com/
 Email: tanish@tryvivacity.com
 GitHub: https://github.com/Tanish-Anand1
 
 /* SITE */
-Framework: React 19, Vite 8
-Rendering: Static HTML with React hydration
+Rendering: React and Vite, with prerendered HTML
 Typography: Geist and Geist Mono, self-hosted
-Simulation: Local two-body model, velocity Verlet
-Updated: 2026-11-14
+Updated: 2026-12-01
 Language: English
-
-Book a call: https://cal.com/tanishanand
-X: https://x.com/sullaxive
-LinkedIn: https://linkedin.com/in/tanish-anand24

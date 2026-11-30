@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import OrbitSimulation from "./OrbitSimulation.jsx";
-import AgentRunDemo from "./AgentRunDemo.jsx";
-import { site, projects, posts, workHistory, recognition, programs, routeMeta } from "./content.js";
+import PayloadExperiment from "./PayloadExperiment.jsx";
+import { site, projects, posts, workHistory, proof, researchLinks, routeMeta, vivacityLead } from "./content.js";
 import { Brand, CompanyText } from "./Brand.jsx";
 
 const emptyWriterContent = { posts: [], deletedSlugs: [], updatedAt: null };
@@ -20,7 +20,7 @@ function combinePosts(publishedPosts, writerContent) {
 }
 
 function postHref(post) {
-  return posts.some((item) => item.slug === post.slug) ? `/writing/${post.slug}` : `/writing/live/${post.slug}`;
+  return `/writing/${post.slug}`;
 }
 
 async function writerRequest(url, options = {}, timeoutMs = 30_000) {
@@ -30,7 +30,7 @@ async function writerRequest(url, options = {}, timeoutMs = 30_000) {
     return await fetch(url, { ...options, signal: controller.signal });
   } catch (error) {
     if (controller.signal.aborted) {
-      throw new Error("This is taking too long. Refresh Writing to check whether it published before trying again.");
+      throw new Error("This is taking too long. Refresh the writer desk before trying again.");
     }
     throw error;
   } finally {
@@ -58,7 +58,7 @@ function Shell({ path, children, activePosts = posts }) {
   const nav = [
     ["/", "Home"],
     ["/projects", "Projects"],
-    ["/research", "Research"],
+    ["/work", "Background"],
     ["/writing", "Writing"],
   ];
   return (
@@ -110,9 +110,6 @@ function Shell({ path, children, activePosts = posts }) {
           <a href={site.linkedin} target="_blank" rel="noreferrer">
             <Brand name="linkedin">LinkedIn</Brand> <Arrow external />
           </a>
-          <a href={site.booking} target="_blank" rel="noreferrer">
-            <Brand name="cal">Book a call</Brand> <Arrow external />
-          </a>
           <a href={site.emailUrl}>
             Email <Arrow external />
           </a>
@@ -156,7 +153,7 @@ function schemaFor(path, activePosts = posts) {
     };
   }
   const post = activePosts.find(
-    (item) => path === `/writing/${item.slug}` || path === `/writing/live/${item.slug}`,
+    (item) => path === `/writing/${item.slug}`,
   );
   if (post) {
     schema["@type"] = "BlogPosting";
@@ -176,150 +173,48 @@ function schemaFor(path, activePosts = posts) {
 function Home() {
   return (
     <>
-      <section className="intro">
-        <h1>
-          Tanish Anand<span className="name-period">.</span>
-        </h1>
-        <p style={{ fontStyle: "italic", color: "var(--muted)", margin: "-0.5rem 0 1.5rem 0" }}>
-          Against the whole world.
-        </p>
-        <p className="intro-lead">
-          <CompanyText>
-            I’m 16, building Vivacity: virtual labs where AI agents test
-            hypotheses against the physical world.
-          </CompanyText>
-        </p>
-        <p className="intro-secondary">
-          <CompanyText>
-            Founder, engineer, and robot builder. Currently building <a href="/vivacity">Vivacity</a>.
-          </CompanyText>
-        </p>
+      <section className="intro vivacity-intro">
+        <h1>Tanish Anand<span className="name-period">.</span></h1>
+        <p className="intro-lead">{vivacityLead}</p>
+        <p className="intro-secondary">I’m 16, based in Bengaluru, and co-founder and CTO of Vivacity.</p>
+        <p className="intro-secondary founders">Aditya Bhatia (CEO), Pavitra Kushwaha (CPO), and Tanish Anand (CTO) co-founded Vivacity. All three of us write code.</p>
+        <External href={site.vivacity} className="text-link">Visit tryvivacity.com</External>
+        <dl className="proof-strip" aria-label="Vivacity usage figures, company-reported">
+          {proof.map(([value, label]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
       </section>
-      <section className="highlights" aria-label="Selected work and recognition">
-        <a className="highlight" href="https://www.mercatus.org/emergent-ventures" target="_blank" rel="noreferrer">
-          <Brand name="emergent">Emergent Ventures</Brand>
-          <span className="highlight-detail">Fellow · $10,000 grant to build Vivacity</span>
-          <Arrow external />
-        </a>
-        <a className="highlight" href="/work#cd-projekt-red">
-          <Brand name="cdprojektred">CD Projekt RED</Brand>
-          <span className="highlight-detail">Machine learning internship</span>
-          <Arrow />
-        </a>
-        <a className="highlight" href="/work#anduril">
-          <Brand name="anduril">Anduril</Brand>
-          <span className="highlight-detail">Firmware collaboration · details confidential</span>
-          <Arrow />
-        </a>
-        <a className="highlight" href="/projects/robowars">
-          <Brand name="iitb">IIT Bombay</Brand>
-          <span className="highlight-detail">International Robowars ’25 · 8 kg winner</span>
-          <Arrow />
-        </a>
-        <div className="grant-attribution" aria-label="Grant program and administrator">
-          <span className="grant-attribution-label">Grant program</span>
-          <a href="https://www.mercatus.org/emergent-ventures" target="_blank" rel="noreferrer" aria-label="Emergent Ventures official page (opens in a new tab)">
-            <Brand name="emergent">Emergent Ventures</Brand>
-          </a>
-          <span className="grant-attribution-separator" aria-hidden="true">·</span>
-          <span className="grant-attribution-label">Administered by</span>
-          <a href="https://www.mercatus.org/" target="_blank" rel="noreferrer" aria-label="Mercatus Center official page (opens in a new tab)">
-            <Brand name="mercatus">Mercatus Center</Brand>
-          </a>
-        </div>
-        <a className="quiet-link background-link" href="/work">
-          Work & background <Arrow />
-        </a>
-      </section>
-      <section className="home-vivacity">
-        <div className="section-title">
-          <h2>
-            <a href="/vivacity">
-              <Brand name="vivacity">Vivacity</Brand>
-            </a>
-          </h2>
-          <span className="mono">Building now</span>
-        </div>
-        <p className="section-description">
-          <CompanyText>
-            I’m building virtual labs for AI agents to test hypotheses about
-            the physical world, starting with industrial robotics.
-          </CompanyText>
+      <PayloadExperiment />
+      <article className="article-body portfolio-product">
+        <ExperimentLoop />
+        <p className="caption">Vivacity reports about $6.5K in pay-as-you-go revenue.</p>
+      </article>
+      <section id="background" className="highlights" aria-labelledby="background-title">
+        <div className="section-title"><h2 id="background-title">Background</h2></div>
+        <BackgroundRows />
+        <p className="research-artefacts">Research artefacts are public.{" "}
+          <External href={researchLinks.github}>GitHub</External>{" · "}
+          <External href={researchLinks.doi}>DOI 10.5281/zenodo.24635552</External>
         </p>
-        <OrbitSimulation compact />
-        <a className="text-link" href="/vivacity">
-          Inside the runtime <Arrow />
-        </a>
-        <p className="home-proof-note">
-          Run a short, inspectable policy example in the browser. The physics
-          executes here; the agent policy is illustrative, not production AI.
-        </p>
-        <a className="text-link" href="/vivacity#agent-run">
-          Open the inspectable product run <Arrow />
-        </a>
-      </section>
-      <section className="home-projects">
-        <div className="section-title">
-          <h2>Selected projects</h2>
-          <a className="quiet-link" href="/projects">
-            All projects <Arrow />
-          </a>
-        </div>
-        <div className="selected-grid">
-          {["orca", "robowars"].map((slug) => {
-            const p = projects.find((item) => item.slug === slug);
-            return (
-              <a className="selected-project" key={slug} href={`/projects/${slug}`}>
-                {p.image && <div className="project-image">
-                  <img src={p.image} alt={p.alt} loading="lazy" width="720" height="450" />
-                </div>}
-                <div className="project-title">
-                  <h3>{p.title}</h3>
-                  <Arrow />
-                </div>
-                <p><CompanyText>{p.summary}</CompanyText></p>
-              </a>
-            );
-          })}
-        </div>
       </section>
       <section className="home-writing">
         <div className="section-title">
           <h2>Writing</h2>
-          <a className="quiet-link" href="/writing">
-            All notes <Arrow />
-          </a>
+          <a className="quiet-link" href="/writing">All notes <Arrow /></a>
         </div>
-        {posts
-          .filter((p) => ["building-vivacity", "orca-agents-that-act"].includes(p.slug))
-          .map((post) => (
-            <a className="note-row" href={`/writing/${post.slug}`} key={post.slug}>
-              <span>{post.title}</span>
-              <span className="mono">
-                {post.year}
-                <Arrow />
-              </span>
-            </a>
-          ))}
+        {posts.map((post) => (
+          <a className="note-row" href={postHref(post)} key={post.slug}>
+            <span>{post.title}</span><span className="mono">{post.year}<Arrow /></span>
+          </a>
+        ))}
       </section>
-      <p className="closing-note">
-        <CompanyText>
-          If you’re working on simulation, embodied intelligence, or something
-          difficult in between, <a href={site.emailUrl}>I’d like to hear about it.</a>
-        </CompanyText>
-      </p>
-      <div className="contact-links">
-        <a href={site.emailUrl}>{site.email}</a>
-        <External href={site.booking}>
-          <Brand name="cal">Book a call</Brand>
-        </External>
-        <External href={site.twitter}>
-          <Brand name="x">X</Brand>
-        </External>
-        <External href={site.linkedin}>
-          <Brand name="linkedin">LinkedIn</Brand>
-        </External>
-      </div>
+      <p className="portfolio-fun">For fun <a href="/orbit">Orbital sandbox <Arrow /></a></p>
+      <section id="contact" className="article-body portfolio-contact">
+        <h2>Contact</h2>
+        <p>If your robotics team has hardware and wants to test before deployment, or you’re an angel interested in our small round, email me.</p>
+        <a className="text-link" href={site.emailUrl}>{site.email}</a>
+      </section>
     </>
   );
 }
@@ -341,161 +236,44 @@ function PageHeader({ back = "/", backLabel = "Home", title, children, meta }) {
   );
 }
 
+function ExperimentLoop() {
+  return (
+    <section>
+      <h2>How a team runs an experiment</h2>
+      <p>Register a robot. Pick a variable to test, such as payload or friction. State a hypothesis and commit a prediction before the run.</p>
+      <p>Run competing probes in simulation, then grade each prediction against its trace. Collect hardware measurements later and evaluate them separately.</p>
+    </section>
+  );
+}
+
 function Vivacity() {
   return (
     <>
-      <PageHeader
-        title={<Brand name="vivacity">Vivacity</Brand>}
-        meta="Co-founder & CTO / Jul 2026 to present"
-      >
-        <p>
-          <CompanyText>
-            Virtual labs where AI agents test hypotheses about the physical
-            world, starting with industrial robotics.
-          </CompanyText>
-        </p>
+      <PageHeader title={<Brand name="vivacity">Vivacity</Brand>} meta="Aditya Bhatia (CEO) · Pavitra Kushwaha (CPO) · Tanish Anand (CTO)">
+        <p>{vivacityLead}</p>
       </PageHeader>
       <div className="page-links">
-        <External href={site.vivacity}>Visit Vivacity</External>
-        <a href="#agent-run">Run the example <Arrow /></a>
-        <a href="#traction">Early traction <Arrow /></a>
+        <a id="agent-run" href="/#agent-run">Run a payload experiment <Arrow /></a>
+        <External href={site.vivacity}>Visit tryvivacity.com</External>
       </div>
       <article className="article-body">
+        <ExperimentLoop />
         <section>
-          <h2>It started with a robot-arm failure</h2>
-          <p>
-            <CompanyText>
-              At IIT Kanpur, researchers were spending weeks turning papers into
-              experiments. We built a rough internal tool that helped diagnose a
-              robot-arm failure the lab had already spent a week debugging.
-              Researchers began using it every day. That was the signal.
-            </CompanyText>
-          </p>
-          <p>
-            <CompanyText>
-              We started Vivacity on July 10. The working beta lets a robotics
-              team change conditions such as mass or friction, test hundreds of
-              movements, and preserve the world and results instead of rebuilding
-              the experiment each time.
-            </CompanyText>
-          </p>
+          <h2>Payload comparison</h2>
+          <p>Predict the outcome for 60 g and 150 g, then run the same pick-and-place task in Vivacity. Each simulation returns a verdict and a trace you can replay.</p>
         </section>
-        <section>
-          <h2>Built together before Vivacity</h2>
-          <p>
-            <CompanyText>
-              The three of us met through research and robotics: an HKU
-              fellowship and Battle of Robots in Russia. We stayed in touch,
-              later worked together at IIT Kanpur, and built ORCA before
-              starting Vivacity.
-            </CompanyText>
-          </p>
-        </section>
-        <section className="runtime-contract">
-          <h2>The execution loop</h2>
-          <p>
-            <CompanyText>
-              A branch starts from a parent state. Actions produce a trajectory;
-              checks determine which outcomes can be committed.
-            </CompanyText>
-          </p>
-          <div className="contract-chain" aria-label="Runtime flow">
-            <span>World state</span><b aria-hidden="true">→</b>
-            <span>Action</span><b aria-hidden="true">→</b>
-            <span>Branches</span><b aria-hidden="true">→</b>
-            <span>Verify</span><b aria-hidden="true">→</b>
-            <span>Commit</span>
-          </div>
-          <pre>
-            <code>{`world = create(spec)
-state = world.observe()
+      </article>
+    </>
+  );
+}
 
-branch = world.fork()
-branch.act(action)
-trace = branch.simulate(horizon)
-report = branch.verify(constraints)
-
-if report.passed:
-    world.commit(branch)`}</code>
-          </pre>
-          <p className="caption">
-            Conceptual interface based on Vivacity’s company-reported workflow.
-          </p>
-        </section>
-      </article>
-      <article className="article-body">
-        <section id="traction">
-          <h2>Early traction, without the theatre</h2>
-          <p className="work-role">Company-reported / November 2026</p>
-          <p>Vivacity has three paying customer teams.</p>
-          <p>
-            A separate pay-as-you-go experiment produced one-time paid use, and
-            the company has a signed letter of intent. Customer identities,
-            payment amounts, revenue, and the counterparty remain private.
-          </p>
-        </section>
-      </article>
-      <AgentRunDemo />
-      <article className="article-body">
-        <section>
-          <h2>What is running</h2>
-          <p>
-            <CompanyText>
-              The backend is built in Python and FastAPI around structured world
-              states and actions, with Redis handling asynchronous jobs. SymPy
-              and SciPy support scientific computation where explicit equations
-              and numerical methods matter.
-            </CompanyText>
-          </p>
-        </section>
-        <section>
-          <h2>The robotics stack</h2>
-          <p>
-            <CompanyText>
-              MuJoCo runs the current robotics environments behind a simulator
-              abstraction, so an experiment can target different physics
-              backends and world models. We are extending the system toward
-              Isaac Sim and ROS 2 workflows.
-            </CompanyText>
-          </p>
-        </section>
-        <section>
-          <h2>From instructions to experiments</h2>
-          <p>
-            <CompanyText>
-              Our 12B-parameter Viva model translates natural-language
-              instructions into structured states and actions. OpenAI and
-              Anthropic models support agent reasoning and planning; PyTorch
-              and Hugging Face support the model work.
-            </CompanyText>
-          </p>
-        </section>
-        <section>
-          <h2>What comes next</h2>
-          <p>
-            <CompanyText>
-              We are moving toward autonomous failure investigation: an agent
-              forms a hypothesis, tests it in simulation, compares the
-              prediction with hardware, and decides what to try next. The longer
-              arc is autonomous scientific discovery.
-            </CompanyText>
-          </p>
-          <External href={site.vivacityDemo} className="text-link">
-            Open the public workspace
-          </External>
-        </section>
-        <aside className="sources">
-          <h2>Technical context</h2>
-          <p>
-            <CompanyText>
-              The product and architecture above are company-reported. The
-              browser example on this page is an independent, illustrative
-              implementation of the branching workflow, not a customer run or
-              the deployed Vivacity runtime.
-            </CompanyText>
-          </p>
-        </aside>
-      </article>
+function Orbit() {
+  return (
+    <>
+      <PageHeader title="Orbital sandbox">
+        <p>Change the velocity of an orbit and compare trajectories in the browser.</p>
+      </PageHeader>
+      <OrbitSimulation />
     </>
   );
 }
@@ -515,7 +293,7 @@ function ProjectIndex() {
       <PageHeader title="Projects">
         <p>
           <CompanyText>
-            Software, machines, and a few things that meet in the middle.
+            Work in robotics, agents, and student engineering.
           </CompanyText>
         </p>
       </PageHeader>
@@ -526,7 +304,7 @@ function ProjectIndex() {
       </a>
       <div className="project-tools">
         <div className="filter-list" role="group" aria-label="Filter projects">
-          {["All", "AI", "Systems", "Hardware", "Community"].map((item) => (
+          {["All", "AI", "Hardware", "Community"].map((item) => (
             <button
               key={item}
               aria-pressed={filter === item}
@@ -558,7 +336,7 @@ function ProjectIndex() {
             className="index-project"
             key={p.slug}
           >
-            <span className="index-year mono">{p.year}</span>
+            <span className="index-year mono">{p.category}</span>
             <div>
               <h2>{p.title}</h2>
               <p>
@@ -598,188 +376,47 @@ function ProjectIndex() {
   );
 }
 
-function ProjectPage({ project: p }) {
+function ProjectPage({ project }) {
   return (
     <>
-      <PageHeader
-        back="/projects"
-        backLabel="Projects"
-        title={p.title}
-        meta={`${p.role} / ${p.year}`}
-      >
-        <p>
-          <CompanyText>{p.subtitle}</CompanyText>
-        </p>
+      <PageHeader back="/projects" backLabel="Projects" title={project.title} meta={project.role}>
+        <p>{project.subtitle}</p>
       </PageHeader>
-      <div className="project-facts">
-        <span>{p.status}</span>
-        <span>
-          <CompanyText>{p.tech.join(" / ")}</CompanyText>
-        </span>
-      </div>
-      {p.image && (
-        <figure className="case-image">
-          <img
-            src={p.image}
-            alt={p.alt}
-            width="1080"
-            height="810"
-          />
-          <figcaption>
-            A combat robot from the build archive.
-          </figcaption>
-        </figure>
-      )}
       <article className="article-body">
-        {p.sections.map((s) => (
-          <section key={s.title}>
-            <h2>{s.title}</h2>
-            {s.body.map((paragraph, i) => (
-              <p key={i}>
-                <CompanyText>{paragraph}</CompanyText>
-              </p>
-            ))}
-          </section>
-        ))}
-        {p.gallery && (
+        <p>{project.summary}</p>
+        {project.gallery && (
           <div className="project-gallery">
-            {p.gallery.map((src, i) => (
+            {project.gallery.map(({ src, alt, caption, width, height }) => (
               <figure key={src}>
-                <img
-                  src={src}
-                  alt={
-                    [
-                      "Early combat-robot concept",
-                      "Robot assembly on a workshop floor",
-                      "Robots in a competition arena",
-                      "Robotics team beside the arena",
-                    ][i]
-                  }
-                  width="720"
-                  height="540"
-                  loading="lazy"
-                />
+                <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+                {caption && <figcaption>{caption}</figcaption>}
               </figure>
             ))}
           </div>
         )}
-        {p.link && (
-          <External href={p.link} className="text-link">
-            Open {p.title}
-          </External>
+        {project.relatedPost && (
+          <a className="text-link" href={`/writing/${project.relatedPost}`}>Read the essay <Arrow /></a>
         )}
-        {p.relatedPost && (
-          <a className="text-link" href={`/writing/${p.relatedPost}`}>
-            Read the engineering note <Arrow />
-          </a>
-        )}
-        <div className="article-end">
-          <a href="/projects">← All projects</a>
-        </div>
+        <div className="article-end"><a href="/projects">← All projects</a></div>
       </article>
     </>
   );
 }
 
-function Research() {
+function BackgroundRows() {
   return (
-    <>
-      <PageHeader title="Research">
-        <p>
-          <CompanyText>
-            Cryptography, diffusion architectures, and environments that agents
-            can reason through.
-          </CompanyText>
-        </p>
-      </PageHeader>
-      <div className="research-affiliation">
-        <Brand name="iitk">IIT Kanpur</Brand>
-        <span>AI Researcher</span>
-      </div>
-      <article className="article-body">
-        <section>
-          <h2>Cryptography and diffusion architectures</h2>
-          <p>
-            <CompanyText>
-              From April to October 2026, I worked with faculty at IIT Kanpur on
-              systems across cryptography and diffusion architectures.
-            </CompanyText>
+    <div className="background-rows">
+      {workHistory.map((item) => {
+        const label = item.logo ? <Brand name={item.logo}>{item.organization}</Brand> : item.organization;
+        return (
+          <p className="background-row" key={item.id} id={item.id}>
+            <span>{item.href?.startsWith("https://") ? <External href={item.href}>{label}</External>
+              : item.href ? <a href={item.href}>{label}</a> : label}</span>
+            <span>{item.description}</span>
           </p>
-          <p>
-            <CompanyText>
-              One concrete thread explored discrete text diffusion for Hindi:
-              how Devanagari tokenization changes the corruption process, and
-              what a fair comparison with autoregressive models needs to control.
-            </CompanyText>
-          </p>
-          <a className="text-link" href="/writing/text-diffusion-hindi">
-            Read my Hindi diffusion note <Arrow />
-          </a>
-        </section>
-        <section>
-          <h2>Simulation infrastructure</h2>
-          <p>
-            <CompanyText>
-              At Vivacity, I work on the runtime connecting agents to executable
-              environments. The core problem is turning an instruction into a
-              state, an action, and an experiment whose result can be inspected.
-            </CompanyText>
-          </p>
-          <a className="text-link" href="/vivacity">
-            Inside Vivacity <Arrow />
-          </a>
-        </section>
-        <section>
-          <h2>IIT Kanpur</h2>
-          <p>
-            <CompanyText>
-              This page records the scope of my research work; it does not claim
-              authorship of the papers below or a finished result beyond the
-              work described here.
-            </CompanyText>
-          </p>
-          <External href="https://www.iitk.ac.in/">IIT Kanpur</External>
-        </section>
-        <section className="reading-list">
-          <h2>Papers behind the work</h2>
-          <p>
-            <CompanyText>
-              Background reading for the model families above.
-            </CompanyText>
-          </p>
-          <a
-            href="https://arxiv.org/abs/2310.16834"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <strong>
-              Discrete Diffusion Modeling by Estimating the Ratios of the Data
-              Distribution
-            </strong>
-            <span>Aaron Lou, Chenlin Meng, Stefano Ermon / ICML 2024</span>
-            <p>
-              <CompanyText>
-                Introduces score entropy for learning discrete diffusion models.
-              </CompanyText>
-            </p>
-          </a>
-          <a
-            href="https://arxiv.org/abs/2502.09992"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <strong>Large Language Diffusion Models</strong>
-            <span>Shen Nie et al. / 2025</span>
-            <p>
-              <CompanyText>
-                LLaDA models language through a masking process and learned
-                token prediction.
-              </CompanyText>
-            </p>
-          </a>
-        </section>
-      </article>
-    </>
+        );
+      })}
+    </div>
   );
 }
 
@@ -787,59 +424,10 @@ function Work() {
   return (
     <>
       <PageHeader title="Work & background">
-        <p>
-          <CompanyText>
-            AI research, open-source systems, and hardware.
-          </CompanyText>
-        </p>
+        <p>Co-founder and CTO of Vivacity. Based in Bengaluru.</p>
       </PageHeader>
       <article className="article-body work-body">
-        {workHistory.map((item) => (
-          <section
-            key={item.organization}
-            id={item.organization === "Anduril Industries" ? "anduril" : item.organization.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
-          >
-            <h2>
-              {item.href ? <a href={item.href}>{item.organization}</a> : item.organization}
-            </h2>
-            <p className="work-role">
-              <CompanyText>{item.role} / {item.period}</CompanyText>
-            </p>
-            <p><CompanyText>{item.description}</CompanyText></p>
-            {item.confidential && (
-              <p className="work-role">Further technical details are confidential.</p>
-            )}
-          </section>
-        ))}
-        <section id="recognition">
-          <h2>Recognition</h2>
-          {recognition.map((item) => {
-            const label = item.logo ? <Brand name={item.logo}>{item.title}</Brand> : item.title;
-            const title = item.href ? (
-              item.href.startsWith("/") ? (
-                <a href={item.href}>{label}</a>
-              ) : (
-                <a href={item.href} target="_blank" rel="noreferrer">{label}</a>
-              )
-            ) : label;
-            return (
-              <p key={`${item.title}-${item.detail}`}>
-                {title}: <CompanyText>{item.detail}</CompanyText>
-              </p>
-            );
-          })}
-          <p className="caption">
-            Grant support is recognition and is separate from company revenue.
-          </p>
-        </section>
-        <section id="programs">
-          <h2>Programs & selections</h2>
-          {programs.map((item) => (
-            <p key={item.title}>
-              {item.title}: <CompanyText>{item.detail}</CompanyText>
-            </p>
-          ))}
-        </section>
+        <BackgroundRows />
       </article>
     </>
   );
@@ -854,7 +442,7 @@ function Writing({ activePosts }) {
       <PageHeader title="Writing">
         <p>
           <CompanyText>
-            Research notes, engineering problems, and the occasional detour.
+            Building Vivacity and designing agents that act.
           </CompanyText>
         </p>
       </PageHeader>
@@ -915,7 +503,7 @@ function WriterDesk({ activePosts, onContentChange }) {
       images: post.media?.images || [],
     });
     setRemoving(false);
-    setNotice(post.managed ? "Editing a post from the live writer desk." : "Editing a site post. Saving replaces it live.");
+    setNotice(post.managed ? "Editing a saved draft." : "Editing a draft of a site post.");
   }
 
   function startNew() {
@@ -943,6 +531,19 @@ function WriterDesk({ activePosts, onContentChange }) {
     return () => { current = false; };
   }, []);
 
+  useEffect(() => {
+    if (!session.authenticated) return;
+    let current = true;
+    writerRequest("/api/admin/posts")
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Could not load saved drafts.");
+        const content = await response.json();
+        if (current) onContentChange(content);
+      })
+      .catch((error) => { if (current) setNotice(error.message); });
+    return () => { current = false; };
+  }, [onContentChange, session.authenticated]);
+
   async function signIn(event) {
     event.preventDefault();
     setBusy(true);
@@ -957,7 +558,7 @@ function WriterDesk({ activePosts, onContentChange }) {
       if (!response.ok) throw new Error(result.error || "Could not sign in.");
       setPassword("");
       setSession({ checking: false, configured: true, authenticated: true });
-      setNotice("You are in. Changes publish to the live site.");
+      setNotice("You are in. Drafts are ready to edit.");
     } catch (error) {
       setNotice(error.message || "Could not sign in.");
     } finally {
@@ -971,6 +572,7 @@ function WriterDesk({ activePosts, onContentChange }) {
       const response = await writerRequest("/api/admin/session", { method: "DELETE" });
       if (!response.ok) throw new Error("Could not sign out. Please try again.");
       setSession({ checking: false, configured: true, authenticated: false });
+      onContentChange(emptyWriterContent);
       startNew();
       setNotice("Signed out.");
     } catch (error) {
@@ -1008,7 +610,7 @@ function WriterDesk({ activePosts, onContentChange }) {
       media: { images: draft.images },
     };
     setBusy(true);
-    setNotice("Publishing…");
+    setNotice("Saving…");
     try {
       const response = await writerRequest("/api/admin/posts", {
         method: "POST",
@@ -1016,14 +618,13 @@ function WriterDesk({ activePosts, onContentChange }) {
         body: JSON.stringify({ ...saved, previousSlug: selectedSlug }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Could not publish this post.");
+      if (!response.ok) throw new Error(result.error || "Could not save this draft.");
       onContentChange(result);
-      const published = result.posts.find((post) => post.slug === slug);
       setSelectedSlug(slug);
       setDraft({ ...draft, slug, body: body.join("\n\n") });
-      setNotice(`Published live. Your post is now at ${postHref(published || { slug })}.`);
+      setNotice("Draft saved.");
     } catch (error) {
-      setNotice(error.message || "Could not publish this post.");
+      setNotice(error.message || "Could not save this draft.");
     } finally {
       setBusy(false);
     }
@@ -1045,7 +646,7 @@ function WriterDesk({ activePosts, onContentChange }) {
         uploaded.push(result.image);
       }
       setDraft((current) => ({ ...current, images: [...current.images, ...uploaded] }));
-      setNotice("Image uploaded. Add useful alt text, then publish when ready.");
+      setNotice("Image uploaded. Add alt text, then save the draft.");
     } catch (error) {
       setNotice(error.message || "Upload failed.");
     } finally {
@@ -1082,7 +683,7 @@ function WriterDesk({ activePosts, onContentChange }) {
       if (!response.ok) throw new Error(result.error || "Could not remove this post.");
       onContentChange(result);
       startNew();
-      setNotice("Removed from the live site.");
+      setNotice("Removed from the writer desk.");
     } catch (error) {
       setNotice(error.message || "Could not remove this post.");
     } finally {
@@ -1098,7 +699,7 @@ function WriterDesk({ activePosts, onContentChange }) {
         </p>
       </PageHeader>
       <div className="writer-desk-note" role="note">
-        <strong>Live publishing desk.</strong> Posts, edits, deletions, and images are shared with the site after you publish.
+        <strong>Writer desk.</strong> Changes here are saved as drafts. The two public essays are updated with the site release.
       </div>
       {session.checking ? (
         <p className="writer-desk-status" aria-live="polite">Checking the writer desk…</p>
@@ -1135,14 +736,14 @@ function WriterDesk({ activePosts, onContentChange }) {
                 aria-pressed={selectedSlug === post.slug}
               >
                 <span>{post.title}</span>
-                <small>{post.managed ? "live" : "site post"} · {post.dateLabel}</small>
+                <small>{post.managed ? "draft" : "site post"} · {post.dateLabel}</small>
               </button>
             ))}
           </div>
         </aside>
         <form className="writer-desk-form" onSubmit={save}>
           <div className="writer-desk-toolbar">
-            <span className="mono">LIVE EDITOR</span>
+            <span className="mono">DRAFT EDITOR</span>
             <button type="button" onClick={signOut}>Sign out</button>
           </div>
           <p className="writer-desk-status" aria-live="polite">
@@ -1201,13 +802,13 @@ function WriterDesk({ activePosts, onContentChange }) {
           </fieldset>
           <div className="writer-desk-actions">
             <button className="writer-desk-save" type="submit" disabled={!canSave || busy}>
-              {busy ? "Working…" : "Publish changes"}
+              {busy ? "Working…" : "Save draft"}
             </button>
-            {selectedSlug && <a href={postHref({ slug: selectedSlug })} target="_blank" rel="noreferrer">View post <Arrow external /></a>}
+            {posts.some((post) => post.slug === selectedSlug) && <a href={postHref({ slug: selectedSlug })} target="_blank" rel="noreferrer">View public version <Arrow external /></a>}
           </div>
           {selectedSlug && (
             <div className="writer-desk-danger">
-              {removing ? <><p>Remove <strong>{draft.title || selectedSlug}</strong> from the live site? This hides it immediately.</p><button type="button" onClick={removePost} disabled={busy}>Yes, remove post</button><button type="button" onClick={() => setRemoving(false)} disabled={busy}>Keep it</button></> : <button type="button" onClick={() => setRemoving(true)}>Remove this post</button>}
+              {removing ? <><p>Remove <strong>{draft.title || selectedSlug}</strong> from the writer desk?</p><button type="button" onClick={removePost} disabled={busy}>Yes, remove post</button><button type="button" onClick={() => setRemoving(false)} disabled={busy}>Keep it</button></> : <button type="button" onClick={() => setRemoving(true)}>Remove from writer desk</button>}
             </div>
           )}
         </form>
@@ -1262,84 +863,23 @@ export default function PortfolioApp({
     : window.location.pathname.replace(/\/$/, "") || "/",
 }) {
   const [writerContent, setWriterContent] = useState(emptyWriterContent);
-  const [writingStatus, setWritingStatus] = useState("loading");
-  const activePosts = combinePosts(posts, writerContent);
-  useEffect(() => {
-    let current = true;
-    writerRequest("/api/posts", {}, 12_000)
-      .then(async (response) => ({ ok: response.ok, body: await response.json() }))
-      .then(({ ok, body }) => {
-        if (!ok || !Array.isArray(body.posts)) throw new Error("Writing unavailable");
-        if (current) {
-          setWriterContent(body);
-          setWritingStatus("ready");
-        }
-      })
-      .catch(() => { if (current) setWritingStatus("error"); });
-    return () => { current = false; };
-  }, []);
-  const isLivePostPath = path.startsWith("/writing/live/");
-  const liveSlug = isLivePostPath ? path.split("/").pop() : null;
-  const livePost = liveSlug ? activePosts.find((p) => p.slug === liveSlug) : null;
-  const project = projects.find((p) => path === `/projects/${p.slug}`);
-  const post = activePosts.find((p) => path === `/writing/${p.slug}`) || livePost;
+  const archive = path === "/admin" ? combinePosts(posts, writerContent) : posts;
+  const project = projects.find((item) => path === `/projects/${item.slug}`);
+  const post = posts.find((item) => path === postHref(item));
   const pages = {
     "/": <Home />,
     "/vivacity": <Vivacity />,
     "/projects": <ProjectIndex />,
-    "/research": <Research />,
     "/work": <Work />,
-    "/writing": <Writing activePosts={activePosts} />,
-    "/admin": (
-      <WriterDesk
-        activePosts={activePosts}
-        onContentChange={setWriterContent}
-      />
-    ),
+    "/writing": <Writing activePosts={posts} />,
+    "/orbit": <Orbit />,
+    "/admin": <WriterDesk activePosts={archive} onContentChange={setWriterContent} />,
   };
-  const page = project ? (
-    <ProjectPage project={project} />
-  ) : post ? (
-    <Post post={post} />
-  ) : isLivePostPath && writingStatus !== "ready" ? (
+  const page = project ? <ProjectPage project={project} /> : post ? <Post post={post} /> : pages[path] || (
     <>
-      <PageHeader title={writingStatus === "loading" ? "Loading post…" : "Could not load this post"}>
-        <p role="status">{writingStatus === "loading" ? "Fetching the latest published writing." : "Writing is temporarily unavailable. Please try again."}</p>
-      </PageHeader>
-      {writingStatus === "error" && <button type="button" onClick={() => window.location.reload()}>Try again</button>}
-    </>
-  ) : (
-    pages[path] || (
-      <>
-        <PageHeader title="Page not found">
-          <p>
-            <CompanyText>This address has moved or doesn’t exist.</CompanyText>
-          </p>
-        </PageHeader>
-        <a className="text-link" href="/">
-          Return home <Arrow />
-        </a>
-      </>
-    )
-  );
-  return (
-    <>
-      {isLivePostPath ? (
-        <>
-          <title>{`${livePost?.title || (writingStatus === "ready" ? "Post not found" : "Writing")} | ${site.name}`}</title>
-          <meta name="description" content={livePost?.summary || "Writing by Tanish Anand."} />
-          <link rel="canonical" href={`${site.url}${livePost ? postHref(livePost) : path}`} />
-          {livePost ? (
-            <>
-              <meta property="og:title" content={livePost.title} />
-              <meta property="og:description" content={livePost.summary} />
-              <meta property="og:type" content="article" />
-              <meta property="og:url" content={`${site.url}${postHref(livePost)}`} />
-            </>
-          ) : <meta name="robots" content="noindex, follow" />}
-        </>
-      ) : null}
-      <Shell path={path} activePosts={activePosts}>{page}</Shell>
+      <PageHeader title="Page not found"><p>This address has moved or doesn’t exist.</p></PageHeader>
+      <a className="text-link" href="/">Return home <Arrow /></a>
     </>
   );
+  return <Shell path={path}>{page}</Shell>;
 }

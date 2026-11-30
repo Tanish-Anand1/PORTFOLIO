@@ -1,13 +1,22 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/writing/live/(.*)",
-      "destination": "/index.html"
-    }
-  ],
+  "functions": {
+    "api/payload-experiment.js": { "maxDuration": 160 }
+  },
   "redirects": [
+    { "source": "/research", "destination": "/#background", "permanent": true },
+    { "source": "/writing/the-first-thing-i-built", "destination": "/writing", "permanent": true },
+    { "source": "/writing/text-diffusion-hindi", "destination": "/writing", "permanent": true },
+    { "source": "/writing/byteforge", "destination": "/writing", "permanent": true },
+    { "source": "/writing/live/:slug", "destination": "/writing", "permanent": true },
+    { "source": "/projects/airis", "destination": "/projects", "permanent": true },
+    { "source": "/projects/orbis-2045", "destination": "/projects", "permanent": true },
+    { "source": "/projects/sudo", "destination": "/projects", "permanent": true },
+    { "source": "/projects/whocodedmore", "destination": "/projects", "permanent": true },
+    { "source": "/projects/clusterorch-gym", "destination": "/projects", "permanent": true },
+    { "source": "/projects/educore", "destination": "/projects", "permanent": true },
+    { "source": "/projects/synora", "destination": "/projects", "permanent": true },
     {
       "source": "/vivacity/brief",
       "destination": "/vivacity",
@@ -110,7 +119,7 @@
     },
     {
       "source": "/writing/byteforge-execron-1",
-      "destination": "/writing/byteforge",
+      "destination": "/writing",
       "permanent": true
     },
     {

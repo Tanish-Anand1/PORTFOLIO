@@ -66,13 +66,13 @@ try {
         : html,
     );
   }
-  const lastModified = "2026-11-14";
+  const lastModified = "2026-12-01";
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routeList.map((path) => `\n  <url><loc>${site.url}${path === "/" ? "/" : path}</loc><lastmod>${lastModified}</lastmod></url>`).join("")}\n</urlset>\n`;
   await writeFile(resolve("dist/sitemap.xml"), sitemap);
   // Standalone preview hosts also preserve old links without JavaScript.
   const redirects = JSON.parse(await readFile("vercel.json", "utf8")).redirects;
   for (const { source, destination } of redirects) {
-    if (source.includes("(") || source.includes("*")) continue;
+    if (/[(*:]/.test(source)) continue;
     const label = redirectLabel(destination);
     const redirectFile = resolve("dist", `.${source}.html`);
     await mkdir(resolve(redirectFile, ".."), { recursive: true });

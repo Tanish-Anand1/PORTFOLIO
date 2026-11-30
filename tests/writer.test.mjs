@@ -78,13 +78,16 @@ test("post validation rejects impossible dates, empty content and unsafe image U
   assert.ok(store.validatePost({ ...draft, body: [] }).error);
   assert.ok(store.validatePost({ ...draft, media: { images: [{ src: "javascript:alert(1)" }] } }).error);
 });
-test("saving the same slug replaces it once and public reads return the update", async () => {
-  assert.equal((await posts.POST(request(draft))).status, 200);
-  assert.equal((await posts.POST(request({ ...draft, title: "Revised", previousSlug: draft.slug }))).status, 200);
+test("a saved draft replaces one stored entry and cannot override approved public copy", async () => {
+  const slug = "building-vivacity";
+  assert.equal((await posts.POST(request({ ...draft, slug }))).status, 200);
+  assert.equal((await posts.POST(request({ ...draft, slug, title: "Private revision", previousSlug: slug }))).status, 200);
+  assert.equal(stored.posts.length, 1);
+  assert.equal(stored.posts[0].title, "Private revision");
   const response = await publicPosts.GET();
   const value = await response.json();
-  assert.equal(value.posts.length, 1);
-  assert.equal(value.posts[0].title, "Revised");
+  assert.deepEqual(value.posts.map((post) => post.slug), [slug, "orca-agents-that-act"]);
+  assert.equal(value.posts[0].title, "Why we started Vivacity");
   assert.equal(response.headers.get("cache-control"), "no-store");
 });
 test("renaming replaces the previous slug; deleting new content leaves no tombstone", async () => {
@@ -110,5 +113,5 @@ test("malformed delete and post requests fail without touching stored content", 
 test("storage failures return recoverable errors", async () => {
   unavailable = true;
   assert.equal((await posts.POST(request(draft))).status, 503);
-  assert.equal((await publicPosts.GET()).status, 503);
+  assert.equal((await publicPosts.GET()).status, 200);
 });
