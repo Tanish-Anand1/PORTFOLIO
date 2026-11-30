@@ -21,6 +21,7 @@ for (const route of routeList) {
   assert.ok(html.includes(`rel="canonical" href="${site.url}${route}"`), route);
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, route);
   assert.ok(html.includes(site.emailUrl), route);
+  assert.ok(html.includes(`href="${site.booking}"`), `${route}: booking link`);
   const stale = html.match(heldCopy);
   assert.ok(!stale, `${route}: found removed copy "${stale?.[0]}"`);
   for (const [, schema] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {

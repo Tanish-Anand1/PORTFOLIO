@@ -4,6 +4,7 @@ Role: Co-founder and CTO of Vivacity
 Location: Bengaluru
 Site: https://tanishanand.com/
 Email: tanish@tryvivacity.com
+Book a call: https://cal.com/tanishanand/meet
 GitHub: https://github.com/Tanish-Anand1
 
 /* SITE */

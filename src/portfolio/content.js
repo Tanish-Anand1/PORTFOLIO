@@ -5,6 +5,7 @@ export const site = {
   url: "https://tanishanand.com",
   email: "tanish@tryvivacity.com",
   emailUrl: "mailto:tanish@tryvivacity.com",
+  booking: "https://cal.com/tanishanand/meet",
   github: "https://github.com/Tanish-Anand1",
   twitter: "https://x.com/sullaxive",
   linkedin: "https://linkedin.com/in/tanish-anand24",
@@ -18,6 +19,7 @@ export const site = {
   metadataLinks: [
     "https://tanishanand.com/",
     "mailto:tanish@tryvivacity.com",
+    "https://cal.com/tanishanand/meet",
     "https://github.com/Tanish-Anand1",
     "https://linkedin.com/in/tanish-anand24",
     "https://x.com/sullaxive",

@@ -112,6 +112,7 @@ function Shell({ path, children, activePosts = posts }) {
           <a href={site.emailUrl}>
             Email <Arrow external />
           </a>
+          <External href={site.booking}><Brand name="cal">Book a call</Brand></External>
         </div>
       </footer>
     </div>
@@ -212,7 +213,10 @@ function Home() {
       <section id="contact" className="article-body portfolio-contact">
         <h2>Contact</h2>
         <p>If your robotics team has hardware and wants to test before deployment, or you’re an angel interested in our small round, email me.</p>
-        <a className="text-link" href={site.emailUrl}>{site.email}</a>
+        <div className="contact-links">
+          <a href={site.emailUrl}>{site.email}</a>
+          <External href={site.booking}><Brand name="cal">Book a call</Brand></External>
+        </div>
       </section>
     </>
   );
