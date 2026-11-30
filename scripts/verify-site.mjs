@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { routeList, routeMeta, site } from "../src/portfolio/content.js";
+import { routeList, routeMeta, site, posts, projects } from "../src/portfolio/content.js";
 
 const base = (process.argv[2] || "http://127.0.0.1:4280").replace(/\/$/, "");
 const retired = JSON.parse(await readFile("vercel.json", "utf8")).redirects
   .filter((rule) => !rule.has)
-  .map(({ source, destination }) => [source.replace(":slug", "bangalore-day-5"), destination]);
-const heldCopy = /Against the whole world|\b(?:MRR|design partners?|paying (?:customer |subscribing )?teams?|Anduril)\b|11\.7x|\$1\.5K|\$15K|Battle of Robo|(?:1\.5|8) kg.{0,24}winner|youngest in category|atanish920@gmail\.com|tanishanand@paxus\.in|tanish\.gg/i;
+  .map(({ source, destination }) => [source.replace(":slug", "bangalore-day-5"), destination.replace(":slug", "bangalore-day-5")]);
+const heldCopy = /Against the whole world|Aditya Bhatia \(CEO\)|Run a payload experiment|api\/payload-experiment|\b(?:MRR|design partners?|paying (?:customer |subscribing )?teams?)\b|11\.7x|\$1\.5K|\$15K|Battle of Robo|(?:1\.5|8) kg.{0,24}winner|youngest in category|atanish920@gmail\.com|tanishanand@paxus\.in|tanish\.gg/i;
 const pages = new Map();
 const assets = new Set();
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -21,7 +21,8 @@ for (const route of routeList) {
   assert.ok(html.includes(`rel="canonical" href="${site.url}${route}"`), route);
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, route);
   assert.ok(html.includes(site.emailUrl), route);
-  assert.doesNotMatch(html, heldCopy, route);
+  const stale = html.match(heldCopy);
+  assert.ok(!stale, `${route}: found removed copy "${stale?.[0]}"`);
   for (const [, schema] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     assert.doesNotThrow(() => JSON.parse(schema), route);
   }
@@ -34,16 +35,20 @@ for (const route of routeList) {
 for (const src of assets) assert.equal((await fetch(base + src, { method: "HEAD" })).status, 200, src);
 
 const home = pages.get("/").replaceAll("<!-- -->", "");
-for (const item of ["Aditya Bhatia (CEO)", "Pavitra Kushwaha (CPO)", "Tanish Anand (CTO)", "Over 500", "More than 52,000", "Roughly 300,000", "78%", "$6.5K", "$10K", "60 g payload", "150 g payload", "Lock predictions and run"]) {
+for (const item of ["Experiences", "Anduril", "Prixx Robotics", "/brands/prixx.png", "/story/prixx-rudra.webp", "$6.5K", "$11K", "Why we started Vivacity", "What ORCA taught me about agents that act"]) {
   assert.ok(home.includes(item), `Homepage is missing ${item}`);
 }
-assert.ok(home.indexOf('id="payload-title"') < home.indexOf('id="background-title"'), "Demo must precede background");
-assert.equal(home.split('class="research-artefacts"').length, 2, "Research line appears once");
-assert.ok(home.includes('href="https://doi.org/10.5281/zenodo.24635552"'), "Research DOI link");
-assert.ok(home.includes('href="/orbit"') && !home.includes("Orbital trajectory simulation"), "Orbit is a secondary link");
+assert.doesNotMatch(home, /ProLearn|ByteForge|Orbital trajectory simulation/);
+const work = pages.get("/work");
+for (const item of ["ProLearn", "ByteForge", "Anduril", "ORCA", "Prixx Robotics", "Recognition", "Programs &amp; selections", "10.5281/zenodo.24635552"]) {
+  assert.ok(work.includes(item), `Experiences is missing ${item}`);
+}
+assert.ok(home.includes('href="/orbit"'));
 assert.match(pages.get("/orbit"), /Orbital trajectory simulation/);
 assert.match(pages.get("/projects/robowars"), /Rudra, a 1\.5 kg combat robot from Prixx Robotics\./);
-assert.equal((pages.get("/writing").match(/class="writing-index"/g) || []).length, 1);
+assert.ok(projects.length >= 14);
+assert.ok(posts.length >= 18);
+for (const post of posts) assert.ok(pages.get("/writing").includes(`href="/writing/${post.slug}"`), post.slug);
 
 for (const [source, destination] of retired) {
   const response = await fetch(base + source, { redirect: "manual" });
@@ -70,6 +75,8 @@ if (!base.includes("127.0.0.1") && !base.includes("localhost")) {
   assert.equal(response.status, 200);
   const content = await response.text();
   assert.doesNotMatch(content, heldCopy);
-  assert.deepEqual(JSON.parse(content).posts.map((post) => post.slug), ["building-vivacity", "orca-agents-that-act"]);
+  assert.deepEqual(JSON.parse(content).posts.map((post) => post.slug), posts.map((post) => post.slug));
+  const retiredEndpoint = await fetch(base + "/api/payload-experiment", { redirect: "manual" });
+  assert.equal(retiredEndpoint.status, 404);
 }
 console.log(`PASS: ${routeList.length} public routes, ${assets.size} local assets, ${retired.length} retired routes, metadata and privacy checks at ${base}.`);

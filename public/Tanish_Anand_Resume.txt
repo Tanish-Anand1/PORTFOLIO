@@ -5,13 +5,15 @@ Email: tanish@tryvivacity.com
 
 VIVACITY
 We build virtual labs where AI agents help robotics teams test hypotheses about the physical world.
-Co-founders: Aditya Bhatia (CEO), Pavitra Kushwaha (CPO), and Tanish Anand (CTO).
 https://tryvivacity.com/
 
-BACKGROUND
+EXPERIENCES
+Vivacity | Co-founder and CTO | Jul 2026 - present
+Emergent Ventures | Mercatus Center fellow. Received an $11K grant to build Vivacity.
 CD Projekt RED | Worked on machine learning for in-game physics.
 IIT Kanpur | Researched diffusion models as a fellow.
 ProLearn | Founding engineer.
+ORCA | Co-founder and CTO. Built an Android agent for WhatsApp and Telegram.
+Anduril | Firmware collaboration.
 Prixx Robotics | Lead engineer and driver.
 ByteForge | Co-founded a student technical community serving 4,500-plus participants.
-Emergent Ventures | Mercatus Center fellow. Received a $10K grant.

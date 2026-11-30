@@ -1,16 +1,16 @@
 # Tanish Anand
 
-Co-founder and CTO of Vivacity, based in Bengaluru. Vivacity builds virtual labs where AI agents help robotics teams test hypotheses about the physical world. Aditya Bhatia (CEO), Pavitra Kushwaha (CPO), and Tanish Anand (CTO) co-founded Vivacity. All three write code.
+Co-founder and CTO of Vivacity, based in Bengaluru. Vivacity builds virtual labs where AI agents help robotics teams test hypotheses about the physical world.
 
 - [Vivacity](https://tryvivacity.com/)
-- [Run a payload experiment](https://tanishanand.com/#agent-run)
-- [Background](https://tanishanand.com/#background)
+- [Experiences](https://tanishanand.com/work)
+- [Projects](https://tanishanand.com/projects)
 - [Writing](https://tanishanand.com/writing)
 - [Resume](https://tanishanand.com/Tanish_Anand_Resume.txt)
 
 ## Vivacity usage
 
-Vivacity reports that over 500 teams have tried the product, with more than 52,000 simulation hours and roughly 300,000 physics trials. 78% of trials were agent-initiated. The company reports about $6.5K in pay-as-you-go revenue. Simulation results describe the simulated task.
+Vivacity reports about $6.5K in pay-as-you-go revenue from teams. Tanish is an Emergent Ventures fellow with an $11K grant to build Vivacity.
 
 ## Contact
 

@@ -86,7 +86,9 @@ test("a saved draft replaces one stored entry and cannot override approved publi
   assert.equal(stored.posts[0].title, "Private revision");
   const response = await publicPosts.GET();
   const value = await response.json();
-  assert.deepEqual(value.posts.map((post) => post.slug), [slug, "orca-agents-that-act"]);
+  assert.equal(value.posts[0].slug, slug);
+  assert.ok(value.posts.some((post) => post.slug === "orca-agents-that-act"));
+  assert.ok(value.posts.some((post) => post.slug === "bangalore-day-1"));
   assert.equal(value.posts[0].title, "Why we started Vivacity");
   assert.equal(response.headers.get("cache-control"), "no-store");
 });

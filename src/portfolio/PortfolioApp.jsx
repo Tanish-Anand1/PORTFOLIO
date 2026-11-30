@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import OrbitSimulation from "./OrbitSimulation.jsx";
-import PayloadExperiment from "./PayloadExperiment.jsx";
-import { site, projects, posts, workHistory, proof, researchLinks, routeMeta, vivacityLead } from "./content.js";
+import { site, projects, posts, workHistory, homepageExperience, recognition, programs, researchLinks, routeMeta, vivacityLead, payAsYouGo } from "./content.js";
 import { Brand, CompanyText } from "./Brand.jsx";
 
 const emptyWriterContent = { posts: [], deletedSlugs: [], updatedAt: null };
@@ -58,7 +57,7 @@ function Shell({ path, children, activePosts = posts }) {
   const nav = [
     ["/", "Home"],
     ["/projects", "Projects"],
-    ["/work", "Background"],
+    ["/work", "Experiences"],
     ["/writing", "Writing"],
   ];
   return (
@@ -173,37 +172,37 @@ function schemaFor(path, activePosts = posts) {
 function Home() {
   return (
     <>
-      <section className="intro vivacity-intro">
+      <section className="intro">
         <h1>Tanish Anand<span className="name-period">.</span></h1>
-        <p className="intro-lead">{vivacityLead}</p>
-        <p className="intro-secondary">I’m 16, based in Bengaluru, and co-founder and CTO of Vivacity.</p>
-        <p className="intro-secondary founders">Aditya Bhatia (CEO), Pavitra Kushwaha (CPO), and Tanish Anand (CTO) co-founded Vivacity. All three of us write code.</p>
-        <External href={site.vivacity} className="text-link">Visit tryvivacity.com</External>
-        <dl className="proof-strip" aria-label="Vivacity usage figures, company-reported">
-          {proof.map(([value, label]) => (
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-          ))}
-        </dl>
+        <p className="intro-lead">I’m 16, based in Bengaluru, and co-founder and CTO of <a href="/vivacity"><Brand name="vivacity">Vivacity</Brand></a>.</p>
+        <p className="intro-secondary">{vivacityLead}</p>
+        <p className="intro-secondary">{payAsYouGo}</p>
       </section>
-      <PayloadExperiment />
-      <article className="article-body portfolio-product">
-        <ExperimentLoop />
-        <p className="caption">Vivacity reports about $6.5K in pay-as-you-go revenue.</p>
-      </article>
       <section id="background" className="highlights" aria-labelledby="background-title">
-        <div className="section-title"><h2 id="background-title">Background</h2></div>
-        <BackgroundRows />
-        <p className="research-artefacts">Research artefacts are public.{" "}
-          <External href={researchLinks.github}>GitHub</External>{" · "}
-          <External href={researchLinks.doi}>DOI 10.5281/zenodo.24635552</External>
-        </p>
+        <div className="section-title">
+          <h2 id="background-title">Experiences</h2>
+          <a className="quiet-link" href="/work">All experiences <Arrow /></a>
+        </div>
+        <BackgroundRows compact />
+      </section>
+      <section className="home-projects" aria-labelledby="selected-project-title">
+        <div className="section-title">
+          <h2 id="selected-project-title">Projects</h2>
+          <a className="quiet-link" href="/projects">All projects <Arrow /></a>
+        </div>
+        <figure className="home-robot">
+          <a href="/projects/robowars">
+            <img src="/story/prixx-rudra.webp" alt="Rudra, a black combat robot with yellow wheels and Prixx Robotics lettering" width="1080" height="1080" loading="lazy" />
+          </a>
+          <figcaption>Rudra, a 1.5 kg combat robot from Prixx Robotics.</figcaption>
+        </figure>
       </section>
       <section className="home-writing">
         <div className="section-title">
           <h2>Writing</h2>
           <a className="quiet-link" href="/writing">All notes <Arrow /></a>
         </div>
-        {posts.map((post) => (
+        {posts.slice(0, 2).map((post) => (
           <a className="note-row" href={postHref(post)} key={post.slug}>
             <span>{post.title}</span><span className="mono">{post.year}<Arrow /></span>
           </a>
@@ -249,18 +248,17 @@ function ExperimentLoop() {
 function Vivacity() {
   return (
     <>
-      <PageHeader title={<Brand name="vivacity">Vivacity</Brand>} meta="Aditya Bhatia (CEO) · Pavitra Kushwaha (CPO) · Tanish Anand (CTO)">
+      <PageHeader title={<Brand name="vivacity">Vivacity</Brand>} meta="Co-founder & CTO">
         <p>{vivacityLead}</p>
       </PageHeader>
       <div className="page-links">
-        <a id="agent-run" href="/#agent-run">Run a payload experiment <Arrow /></a>
         <External href={site.vivacity}>Visit tryvivacity.com</External>
       </div>
       <article className="article-body">
         <ExperimentLoop />
         <section>
-          <h2>Payload comparison</h2>
-          <p>Predict the outcome for 60 g and 150 g, then run the same pick-and-place task in Vivacity. Each simulation returns a verdict and a trace you can replay.</p>
+          <h2>Pay-as-you-go</h2>
+          <p>{payAsYouGo}</p>
         </section>
       </article>
     </>
@@ -304,7 +302,7 @@ function ProjectIndex() {
       </a>
       <div className="project-tools">
         <div className="filter-list" role="group" aria-label="Filter projects">
-          {["All", "AI", "Hardware", "Community"].map((item) => (
+          {["All", "AI", "Systems", "Hardware", "Community"].map((item) => (
             <button
               key={item}
               aria-pressed={filter === item}
@@ -370,6 +368,7 @@ function ProjectIndex() {
       )}
       <aside className="earlier-projects">
         <h2>More work</h2>
+        <p>D2AR and LumenSeed.</p>
         <External href={site.github}>More on GitHub</External>
       </aside>
     </>
@@ -384,6 +383,12 @@ function ProjectPage({ project }) {
       </PageHeader>
       <article className="article-body">
         <p>{project.summary}</p>
+        {project.sections?.map((section) => (
+          <section key={section.title}>
+            <h2>{section.title}</h2>
+            {section.body.map((line) => <p key={line}><CompanyText>{line}</CompanyText></p>)}
+          </section>
+        ))}
         {project.gallery && (
           <div className="project-gallery">
             {project.gallery.map(({ src, alt, caption, width, height }) => (
@@ -397,23 +402,32 @@ function ProjectPage({ project }) {
         {project.relatedPost && (
           <a className="text-link" href={`/writing/${project.relatedPost}`}>Read the essay <Arrow /></a>
         )}
+        {project.link && <p><External href={project.link}>Visit {project.title}</External></p>}
         <div className="article-end"><a href="/projects">← All projects</a></div>
       </article>
     </>
   );
 }
 
-function BackgroundRows() {
+function BackgroundRows({ compact = false }) {
+  const rows = compact
+    ? homepageExperience.map((id) => workHistory.find((item) => item.id === id))
+    : workHistory;
   return (
     <div className="background-rows">
-      {workHistory.map((item) => {
+      {rows.map((item) => {
+        const id = item.id || item.organization.toLowerCase().replace(/[^a-z0-9]+/g, "-");
         const label = item.logo ? <Brand name={item.logo}>{item.organization}</Brand> : item.organization;
+        const href = item.href || (compact ? `/work#${id}` : undefined);
         return (
-          <p className="background-row" key={item.id} id={item.id}>
-            <span>{item.href?.startsWith("https://") ? <External href={item.href}>{label}</External>
-              : item.href ? <a href={item.href}>{label}</a> : label}</span>
-            <span>{item.description}</span>
-          </p>
+          <div className="background-row" key={id} id={id}>
+            <span>{href?.startsWith("https://") ? <External href={href}>{label}</External>
+              : href ? <a href={href}>{label}</a> : label}</span>
+            <div>
+              {item.description}
+              {!compact && <div className="mono work-role">{item.role} · {item.period}</div>}
+            </div>
+          </div>
         );
       })}
     </div>
@@ -423,11 +437,25 @@ function BackgroundRows() {
 function Work() {
   return (
     <>
-      <PageHeader title="Work & background">
+      <PageHeader title="Experiences">
         <p>Co-founder and CTO of Vivacity. Based in Bengaluru.</p>
       </PageHeader>
       <article className="article-body work-body">
         <BackgroundRows />
+        <p id="research-artefacts" className="research-artefacts">Research artefacts are public.{" "}
+          <External href={researchLinks.github}>GitHub</External>{" · "}
+          <External href={researchLinks.doi}>DOI 10.5281/zenodo.24635552</External>
+        </p>
+        <section className="experience-recognition" id="recognition">
+          <h2>Recognition</h2>
+          {recognition.map((item) => <p key={item.title}>
+            {item.href ? <External href={item.href}>{item.title}</External> : item.title} · {item.detail}
+          </p>)}
+        </section>
+        <section id="programs">
+          <h2>Programs & selections</h2>
+          {programs.map((item) => <p key={item.title}>{item.title} · {item.detail}</p>)}
+        </section>
       </article>
     </>
   );
@@ -442,7 +470,7 @@ function Writing({ activePosts }) {
       <PageHeader title="Writing">
         <p>
           <CompanyText>
-            Building Vivacity and designing agents that act.
+            Notes on Vivacity, research, side projects, and building in Bangalore.
           </CompanyText>
         </p>
       </PageHeader>
@@ -699,7 +727,7 @@ function WriterDesk({ activePosts, onContentChange }) {
         </p>
       </PageHeader>
       <div className="writer-desk-note" role="note">
-        <strong>Writer desk.</strong> Changes here are saved as drafts. The two public essays are updated with the site release.
+        <strong>Writer desk.</strong> Changes here are saved as drafts. Published writing is updated with the site release.
       </div>
       {session.checking ? (
         <p className="writer-desk-status" aria-live="polite">Checking the writer desk…</p>

@@ -1,22 +1,17 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "functions": {
-    "api/payload-experiment.js": { "maxDuration": 160 }
-  },
   "redirects": [
-    { "source": "/research", "destination": "/#background", "permanent": true },
-    { "source": "/writing/the-first-thing-i-built", "destination": "/writing", "permanent": true },
-    { "source": "/writing/text-diffusion-hindi", "destination": "/writing", "permanent": true },
-    { "source": "/writing/byteforge", "destination": "/writing", "permanent": true },
-    { "source": "/writing/live/:slug", "destination": "/writing", "permanent": true },
-    { "source": "/projects/airis", "destination": "/projects", "permanent": true },
-    { "source": "/projects/orbis-2045", "destination": "/projects", "permanent": true },
-    { "source": "/projects/sudo", "destination": "/projects", "permanent": true },
-    { "source": "/projects/whocodedmore", "destination": "/projects", "permanent": true },
-    { "source": "/projects/clusterorch-gym", "destination": "/projects", "permanent": true },
-    { "source": "/projects/educore", "destination": "/projects", "permanent": true },
-    { "source": "/projects/synora", "destination": "/projects", "permanent": true },
+    {
+      "source": "/research",
+      "destination": "/work#research-artefacts",
+      "permanent": true
+    },
+    {
+      "source": "/writing/live/:slug",
+      "destination": "/writing/:slug",
+      "permanent": true
+    },
     {
       "source": "/vivacity/brief",
       "destination": "/vivacity",
@@ -29,97 +24,12 @@
     },
     {
       "source": "/projects/rudra",
-      "destination": "/projects",
+      "destination": "/projects/osiris",
       "permanent": true
     },
     {
       "source": "/writing/rudra-camera-ingest",
-      "destination": "/writing",
-      "permanent": true
-    },
-    {
-      "source": "/projects/osiris",
-      "destination": "/projects",
-      "permanent": true
-    },
-    {
-      "source": "/projects/physicsgpt",
-      "destination": "/projects",
-      "permanent": true
-    },
-    {
-      "source": "/projects/complianceguard",
-      "destination": "/projects",
-      "permanent": true
-    },
-    {
-      "source": "/projects/anti-sleep",
-      "destination": "/projects",
-      "permanent": true
-    },
-    {
-      "source": "/writing/osiris-camera-ingest",
-      "destination": "/writing",
-      "permanent": true
-    },
-    {
-      "source": "/writing/bangalore-trip",
-      "destination": "/writing/building-vivacity",
-      "permanent": true
-    },
-    {
-      "source": "/writing/bangalore-day-1",
-      "destination": "/writing/building-vivacity",
-      "permanent": true
-    },
-    {
-      "source": "/writing/bangalore-day-2",
-      "destination": "/writing/building-vivacity",
-      "permanent": true
-    },
-    {
-      "source": "/writing/bangalore-day-3",
-      "destination": "/writing/building-vivacity",
-      "permanent": true
-    },
-    {
-      "source": "/writing/bangalore-day-4",
-      "destination": "/writing/building-vivacity",
-      "permanent": true
-    },
-    {
-      "source": "/writing/bangalore-day-5",
-      "destination": "/writing/building-vivacity",
-      "permanent": true
-    },
-    {
-      "source": "/writing/bangalore-day-6",
-      "destination": "/writing/building-vivacity",
-      "permanent": true
-    },
-    {
-      "source": "/writing/bangalore-day-7",
-      "destination": "/writing/building-vivacity",
-      "permanent": true
-    },
-    {
-      "source": "/writing/bangalore-day-8",
-      "destination": "/writing/building-vivacity",
-      "permanent": true
-    },
-    {
-      "source": "/writing/bangalore-day-9",
-      "destination": "/writing/building-vivacity",
-      "permanent": true
-    },
-    {
-      "source": "/writing/bangalore-day-10",
-      "destination": "/writing/building-vivacity",
-      "permanent": true
-    },
-    {
-      "source": "/writing/byteforge-execron-1",
-      "destination": "/writing",
+      "destination": "/writing/osiris-camera-ingest",
       "permanent": true
     },
     {
@@ -160,12 +70,18 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
         },
-        { "key": "X-Frame-Options", "value": "DENY" }
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
       ]
     }
   ]
