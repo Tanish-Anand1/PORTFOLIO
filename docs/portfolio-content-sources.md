@@ -1,10 +1,10 @@
 # Portfolio content record
 
-Updated 2026-11-14 from owner-provided materials and the existing site archive.
+Updated 2026-12-01 from owner-provided materials and the existing site archive.
 
 ## Direction
 
-An experience-led founder, engineer, and robot-builder portfolio. The homepage uses the owner-provided signature and founder one-liner, then highlights the Emergent Ventures grant, CD Projekt RED, Anduril, and the IIT Bombay Robowars win. Vivacity is current work, presented lower on the homepage and on its own page. Work and project pages keep their existing editorial layout. The visual system remains dark, editorial, compact, and evidence-led, using Geist, Geist Mono, existing photographs, and restrained motion.
+The homepage uses the owner-provided signature and founder one-liner, followed by selected experiences and a Vivacity preview above Projects. The Experiences index links to one page per role. Vivacity has its own page describing the virtual lab, experiment loop, and research artifacts. The visual system uses Geist, Geist Mono, and existing photographs.
 
 ## LinkedIn line
 
@@ -15,7 +15,7 @@ The public LinkedIn profile was consulted on 2026-11-14. Direct profile fetching
 The content below was supplied by the site owner. Public copy is framed as owner-reported, not independently audited.
 
 - ORCA: an Android agent for WhatsApp and Telegram that reached 11,000+ users before a technology acquisition. Post-acquisition integration work supported native Swiggy food-ordering capabilities in the JioHotstar ecosystem. The portfolio does not name the buyer.
-- Robowars: winner of Battle of Robots, Russia, in the 1.5 kg category (2024); winner of the 8 kg category at IIT Bombay International Robowars (2025). Existing archive photographs are not attributed to a specific event unless verified.
+- Robowars: the owner confirms wins in the 8 kg class at IIT Bombay, 30 kg at IIT Kanpur, and 1.5 kg in Russia, and reports being the youngest winner in each of those classes. The owner also reports that their 8 kg robot defeated a 20 kg robot at Exuberance. The case study gives these as the owner’s account and leaves Russia’s year and round unspecified. Existing archive photographs are not attributed to a specific event unless verified.
 - Uniform2Unicorn: 1st place among 3,500+ applicants (2026).
 - Work timeline and dates: Emergent Ventures (Oct 2026 - present), Vivacity (Jul 2026 - present), ProLearn (Jun - Oct 2026), IIT Kanpur (Apr - Oct 2026), ORCA (Apr - Jul 2026), CD Projekt Red (Feb - May 2026), ByteForge (Sep 2025 - Sep 2026), Anduril Industries (Sep 2025 - Mar 2026), and Prixx Robotics (Jan 2024 - Aug 2025). Role and summary copy follows the application. Anduril technical details remain confidential.
 - Other application projects: Sudo, WhoCodedMore, AIRIS, ClusterOrch-Gym, ORBIS 2045, and EduCore. SYNORA is described only as exploratory research, not as a validated thought-decoding system.
@@ -24,10 +24,10 @@ The content below was supplied by the site owner. Public copy is framed as owner
 
 The owner reports three paying customer teams, paid use through a separate pay-as-you-go experiment, and a signed letter of intent. The website does not publish revenue, payment amounts, customer identities, or the LOI counterparty. The application does not support a design-partner count, so the site does not publish one.
 
-The application reports a $10,000 Emergent Ventures grant and a $15,000 odyssey.build grant. The Emergent Ventures fellowship and grant appear first in the homepage highlights and again under recognition; Odyssey is listed under recognition. Grants are separate from customers, revenue, and investment. The Emergent Ventures page identifies the Mercatus Center as program administrator; its link is attribution and does not imply endorsement.
+The owner updated the public Emergent Ventures grant amount to $11K after the application. The fellowship appears in the homepage highlights and has its own experience page. The $15,000 odyssey.build grant appears under Recognition.
 ## Product boundary
 
-Vivacity is described from the application as virtual labs for AI agents to test physical-world hypotheses, starting with industrial robotics. The working beta and architecture are company-reported. The interactive browser example on the portfolio is an independent client-side explainer, not a production Vivacity integration. It uses dimensionless two-body gravity, velocity Verlet, explicit collision stopping, analytic periapsis, and numerical energy-drift checks.
+Vivacity is described as a virtual lab for testing physical-world hypotheses with AI agents, starting with industrial robotics. The description draws on the owner’s application and Pavitra Kushwaha’s [Vivacity write-up](https://pavitrakushwaha.dev/work/vivacity). Hardware measurements are described separately from simulation traces. The client-side two-body simulation lives at `/orbit`.
 
 ## Writing voice
 

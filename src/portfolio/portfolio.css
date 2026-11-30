@@ -214,17 +214,62 @@ pre,
   font-size: 13px;
   color: var(--muted);
 }
-.background-rows {
-  margin-top: 8px;
+.experience-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
 }
-.background-row {
+.experience-list > li + li {
+  border-top: 1px solid var(--line);
+}
+.experience-row {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 4px 14px;
-  padding-block: 8px;
+  grid-template-columns: minmax(0, 180px) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 16px;
+  padding: 13px 0;
+  line-height: 1.55;
+}
+.experience-identity {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.experience-identity .brand,
+.page-heading h1 .brand {
+  white-space: normal;
+}
+.experience-role,
+.experience-description,
+.experience-row > .arrow {
   color: var(--muted);
 }
-.background-row > span:first-child {
+.experience-role {
+  font-size: 12px;
+}
+.experience-description {
+  font-size: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.experience-row > .arrow {
+  margin: 0;
+}
+.experience-row:hover > .arrow,
+.experience-row:focus-visible > .arrow {
+  color: var(--accent);
+}
+.vivacity-steps {
+  margin: 16px 0 0;
+  padding-inline-start: 1.5em;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.vivacity-steps li + li {
+  margin-top: 10px;
+}
+.vivacity-steps strong {
   color: var(--text);
 }
 .research-artefacts,
@@ -250,8 +295,10 @@ pre,
   height: auto;
   border-radius: 3px;
 }
-@media (max-width: 540px) {
-  .background-row { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 600px) {
+  .experience-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .experience-description { grid-column: 1; }
+  .experience-row > .arrow { grid-column: 2; grid-row: 1; }
 }
 .highlights {
   margin-top: 36px;
@@ -1240,12 +1287,6 @@ figcaption {
 }
 .work-body section:target {
   scroll-margin-top: 30px;
-}
-.work-body .work-role {
-  font-size: 11px;
-  font-family: "Geist Mono Variable";
-  color: var(--faint);
-  margin-top: -6px;
 }
 .work-body section > a {
   font-size: 12px;

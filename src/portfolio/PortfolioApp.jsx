@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import OrbitSimulation from "./OrbitSimulation.jsx";
-import { site, projects, posts, workHistory, homepageExperience, recognition, programs, researchLinks, routeMeta, vivacityLead } from "./content.js";
+import { site, projects, posts, experiences, homepageExperience, recognition, programs, researchLinks, routeMeta, vivacityLead } from "./content.js";
 import { Brand, CompanyText } from "./Brand.jsx";
 
 const emptyWriterContent = { posts: [], deletedSlugs: [], updatedAt: null };
@@ -124,7 +124,10 @@ function schemaFor(path, activePosts = posts) {
   const crumbs = [
     { "@type": "ListItem", position: 1, name: "Tanish Anand", item: site.url },
   ];
-  if (path !== "/") crumbs.push({ "@type": "ListItem", position: 2, name: meta.title.split(" | ")[0], item: `${site.url}${path}` });
+  if (path.startsWith("/work/")) {
+    crumbs.push({ "@type": "ListItem", position: 2, name: "Experiences", item: `${site.url}/work` });
+  }
+  if (path !== "/") crumbs.push({ "@type": "ListItem", position: crumbs.length + 1, name: meta.title.split(" | ")[0], item: `${site.url}${path}` });
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -184,7 +187,14 @@ function Home() {
           <h2 id="background-title">Experiences</h2>
           <a className="quiet-link" href="/work">All experiences <Arrow /></a>
         </div>
-        <BackgroundRows compact />
+        <ExperienceList featured />
+      </section>
+      <section className="home-vivacity" aria-labelledby="home-vivacity-title">
+        <div className="section-title">
+          <h2 id="home-vivacity-title"><Brand name="vivacity">Vivacity</Brand></h2>
+          <a className="quiet-link" href="/vivacity">Read about Vivacity <Arrow /></a>
+        </div>
+        <p className="section-description">Vivacity is a virtual lab for AI agents. We’re starting with robotics teams that need to test why a robot behaves a certain way. An agent can change a condition, run the test again, and compare the results from the same starting point.</p>
       </section>
       <section className="home-projects" aria-labelledby="selected-project-title">
         <div className="section-title">
@@ -239,16 +249,6 @@ function PageHeader({ back = "/", backLabel = "Home", title, children, meta }) {
   );
 }
 
-function ExperimentLoop() {
-  return (
-    <section>
-      <h2>How a team runs an experiment</h2>
-      <p>Register a robot. Pick a variable to test. State a hypothesis and commit a prediction before the run.</p>
-      <p>Run competing probes in simulation, then grade each prediction against its trace. Collect hardware measurements later and evaluate them separately.</p>
-    </section>
-  );
-}
-
 function Vivacity() {
   return (
     <>
@@ -260,10 +260,26 @@ function Vivacity() {
       </div>
       <article className="article-body">
         <section>
-          <h2>From a robot failure to a test</h2>
-          <p>When a robot fails a task, the team has to decide what to test first. Vivacity gives an AI agent a virtual lab to change one condition at a time and record what happens. We’re starting with industrial robotics.</p>
+          <h2>Why we’re building it</h2>
+          <p>When a robot fails a task, the team has to decide what to test first. At IIT Kanpur, we saw how much work went into turning an idea from a paper into an experiment a team could run and change. We started with an internal tool for that workflow. We’re building Vivacity to give agents a place to do that work with robotics teams.</p>
         </section>
-        <ExperimentLoop />
+        <section>
+          <h2>How it works</h2>
+          <ol className="vivacity-steps">
+            <li><strong>Set up the world.</strong> Register the robot, define the task, and save the starting state.</li>
+            <li><strong>Commit a prediction.</strong> Choose a variable to change and record what you expect to observe.</li>
+            <li><strong>Run competing tests.</strong> Start each version from the same saved state, change the chosen condition, and run it in simulation.</li>
+            <li><strong>Check the trace.</strong> Compare what happened with the prediction. Keep the settings and observations so someone else can inspect the result and decide what to test next.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>What gets recorded</h2>
+          <p>Each run leaves a record of the starting state, the change the agent made, and what the simulator observed. If a team measures the same behavior on hardware, those measurements can be evaluated separately and compared with the simulation.</p>
+        </section>
+        <section>
+          <h2>My role</h2>
+          <p>I co-founded Vivacity and work on the research and engineering behind the experiment loop. I’m interested in what an agent has to observe, predict, and record so its conclusion can be checked.</p>
+        </section>
         <section>
           <h2>What comes next</h2>
           <p>We’re working toward agents that can investigate failures on their own, choose the next test, and leave a trace of how they reached a conclusion. In the long run, we want that same loop to support scientific discovery.</p>
@@ -421,28 +437,25 @@ function ProjectPage({ project }) {
   );
 }
 
-function BackgroundRows({ compact = false }) {
-  const rows = compact
-    ? homepageExperience.map((id) => workHistory.find((item) => item.id === id))
-    : workHistory;
+function ExperienceList({ featured = false }) {
+  const rows = featured
+    ? homepageExperience.map((id) => experiences.find((item) => item.id === id))
+    : experiences;
   return (
-    <div className="background-rows">
-      {rows.map((item) => {
-        const id = item.id || item.organization.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-        const label = item.logo ? <Brand name={item.logo}>{item.organization}</Brand> : item.organization;
-        const href = item.href || (compact ? `/work#${id}` : undefined);
-        return (
-          <div className="background-row" key={id} id={id}>
-            <span>{href?.startsWith("https://") ? <External href={href}>{label}</External>
-              : href ? <a href={href}>{label}</a> : label}</span>
-            <div>
-              {item.description}
-              {!compact && <div className="mono work-role">{item.role} · {item.period}</div>}
-            </div>
-          </div>
-        );
-      })}
-    </div>
+    <ul className="experience-list">
+      {rows.map((item) => (
+        <li key={item.id} id={item.id}>
+          <a className="experience-row" href={`/work/${item.id}`}>
+            <span className="experience-identity">
+              {item.logo ? <Brand name={item.logo}>{item.organization}</Brand> : <strong>{item.organization}</strong>}
+              {!featured && <span className="experience-role">{item.role}</span>}
+            </span>
+            <span className="experience-description">{item.description}</span>
+            <Arrow />
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -450,10 +463,10 @@ function Work() {
   return (
     <>
       <PageHeader title="Experiences">
-        <p>Co-founder and CTO of Vivacity. Based in Bengaluru.</p>
+        <p>Work in robotics, engineering, and research.</p>
       </PageHeader>
+      <ExperienceList />
       <article className="article-body work-body">
-        <BackgroundRows />
         <p id="research-artefacts" className="research-artefacts">Research artefacts are public.{" "}
           <External href={researchLinks.github}>GitHub</External>{" · "}
           <External href={researchLinks.doi}>DOI 10.5281/zenodo.24635552</External>
@@ -472,6 +485,29 @@ function Work() {
     </>
   );
 }
+
+function ExperiencePage({ experience }) {
+  const { organization, logo, role, work, links } = experience;
+  return (
+    <>
+      <PageHeader back="/work" backLabel="Experiences" title={logo ? <Brand name={logo}>{organization}</Brand> : organization} meta={role} />
+      <article className="article-body experience-detail">
+        <section>
+          <h2>What I worked on</h2>
+          {work.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </section>
+        {links && (
+          <div className="page-links">
+            {links.map(([label, href]) => href.startsWith("/")
+              ? <a key={href} href={href}>{label} <Arrow /></a>
+              : <External key={href} href={href}>{label}</External>)}
+          </div>
+        )}
+      </article>
+    </>
+  );
+}
+
 function Writing({ activePosts }) {
   const orderedPosts = [...activePosts].sort(
     (a, b) => new Date(b.dateISO) - new Date(a.dateISO),
@@ -906,6 +942,7 @@ export default function PortfolioApp({
   const archive = path === "/admin" ? combinePosts(posts, writerContent) : posts;
   const project = projects.find((item) => path === `/projects/${item.slug}`);
   const post = posts.find((item) => path === postHref(item));
+  const experience = experiences.find((item) => path === `/work/${item.id}`);
   const pages = {
     "/": <Home />,
     "/vivacity": <Vivacity />,
@@ -915,7 +952,10 @@ export default function PortfolioApp({
     "/orbit": <Orbit />,
     "/admin": <WriterDesk activePosts={archive} onContentChange={setWriterContent} />,
   };
-  const page = project ? <ProjectPage project={project} /> : post ? <Post post={post} /> : pages[path] || (
+  const page = project ? <ProjectPage project={project} />
+    : post ? <Post post={post} />
+    : experience ? <ExperiencePage experience={experience} />
+    : pages[path] || (
     <>
       <PageHeader title="Page not found"><p>This address has moved or doesn’t exist.</p></PageHeader>
       <a className="text-link" href="/">Return home <Arrow /></a>

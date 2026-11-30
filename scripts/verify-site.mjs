@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { routeList, routeMeta, site, posts, projects, researchLinks, vivacityLead } from "../src/portfolio/content.js";
+import { routeList, routeMeta, site, posts, projects, experiences, researchLinks, vivacityLead } from "../src/portfolio/content.js";
 
 const base = (process.argv[2] || "http://127.0.0.1:4280").replace(/\/$/, "");
 const retired = JSON.parse(await readFile("vercel.json", "utf8")).redirects
   .filter((rule) => !rule.has)
   .map(({ source, destination }) => [source.replace(":slug", "bangalore-day-5"), destination.replace(":slug", "bangalore-day-5")]);
-const heldCopy = /\$\s?6(?:\.5K|,500)|Aditya Bhatia \(CEO\)|Run a payload experiment|api\/payload-experiment|\b(?:MRR|design partners?|paying (?:customer |subscribing )?teams?)\b|11\.7x|\$1\.5K|\$15K|Battle of Robo|(?:1\.5|8) kg.{0,24}winner|youngest in category|atanish920@gmail\.com|tanishanand@paxus\.in|tanish\.gg/i;
+const heldCopy = /\$\s?6(?:\.5K|,500)|Aditya Bhatia \(CEO\)|Entrepreneurs First|Run a payload experiment|api\/payload-experiment|\b(?:MRR|design partners?|paying (?:customer |subscribing )?teams?)\b|11\.7x|\$1\.5K|\$15K|atanish920@gmail\.com|tanishanand@paxus\.in|tanish\.gg/i;
 const pages = new Map();
 const assets = new Set();
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -44,13 +44,27 @@ assert.match(home, /<\/h1><p class="intro-signature">Against the whole world\.<\
 const vivacity = pages.get("/vivacity");
 assert.ok(vivacity.includes(vivacityLead) && vivacity.includes(`href="${researchLinks.doi}"`));
 assert.doesNotMatch(vivacity, /payload|pay-as-you-go/i);
+const vivacityPreview = home.indexOf('aria-labelledby="home-vivacity-title"');
+assert.ok(vivacityPreview >= 0 && vivacityPreview < home.indexOf('aria-labelledby="selected-project-title"'));
+assert.match(home.slice(vivacityPreview, home.indexOf('aria-labelledby="selected-project-title"')), /href="\/vivacity">Read about Vivacity/);
 const work = pages.get("/work");
 for (const item of ["ProLearn", "ByteForge", "Anduril", "ORCA", "Prixx Robotics", "Recognition", "Programs &amp; selections", "10.5281/zenodo.24635552"]) {
   assert.ok(work.includes(item), `Experiences is missing ${item}`);
 }
+assert.equal(experiences.length, 8);
+assert.doesNotMatch(work, /work-role|\/work\/vivacity|2026 - present/);
+for (const entry of experiences) {
+  const path = `/work/${entry.id}`;
+  assert.ok(work.includes(`href="${path}"`), `${path}: missing Experiences link`);
+  const detail = pages.get(path);
+  assert.ok(detail.includes("What I worked on") && detail.includes(entry.work[0]), `${path}: missing work detail`);
+}
 assert.ok(home.includes('href="/orbit"'));
 assert.match(pages.get("/orbit"), /Orbital trajectory simulation/);
 assert.match(pages.get("/projects/robowars"), /Rudra, a 1\.5 kg combat robot from Prixx Robotics\./);
+const robowarsText = pages.get("/projects/robowars").replace(/<[^>]+>/g, "");
+assert.match(robowarsText, /8 kg class at IIT Bombay, the 30 kg class at IIT Kanpur, and the 1\.5 kg class in Russia/);
+assert.match(robowarsText, /youngest winner[\s\S]*Exuberance[\s\S]*8 kg robot beat a 20 kg robot/);
 assert.ok(projects.length >= 14);
 assert.ok(posts.length >= 18);
 for (const post of posts) assert.ok(pages.get("/writing").includes(`href="/writing/${post.slug}"`), post.slug);

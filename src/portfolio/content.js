@@ -37,84 +37,100 @@ export const researchLinks = {
 
 export const homepageExperience = ["emergent-ventures", "anduril", "cd-projekt-red", "prixx-robotics", "iit-kanpur"];
 
-export const workHistory = [
+export const experiences = [
   {
     organization: "Emergent Ventures",
     id: "emergent-ventures",
     logo: "emergent",
-    href: "https://www.mercatus.org/emergent-ventures",
     role: "Fellow",
-    period: "Oct 2026 - present",
     description: "$11K grant to build Vivacity.",
-  },
-  {
-    organization: "Vivacity",
-    role: "Co-founder & CTO",
-    period: "Jul 2026 - present",
-    href: "/vivacity",
-    description:
-      "Building virtual labs for AI agents, starting with industrial robotics and experiments that can be checked against hardware.",
+    work: [
+      "I received an Emergent Ventures fellowship and an $11K grant to build Vivacity. The work the grant supports is a virtual lab where AI agents can run and inspect experiments, starting with industrial robotics.",
+    ],
+    links: [
+      ["Emergent Ventures at the Mercatus Center", "https://www.mercatus.org/emergent-ventures"],
+      ["Read about Vivacity", "/vivacity"],
+    ],
   },
   {
     organization: "ProLearn",
+    id: "prolearn",
     logo: "prolearn",
     role: "Founding Engineer",
-    period: "Jun - Oct 2026",
     description:
       "Developed AI video-generation pipelines for automated content production using diffusion models.",
+    work: [
+      "As a founding engineer, I built video-generation pipelines around diffusion models for automated content production. My work was the pipeline that connected model generation to the videos ProLearn needed to produce.",
+    ],
   },
   {
     organization: "IIT Kanpur",
     id: "iit-kanpur",
     logo: "iitk",
     role: "Research fellow",
-    period: "Apr - Oct 2026",
     description:
       "Worked with faculty on cryptography and diffusion architectures.",
+    work: [
+      "I worked with faculty on cryptography and diffusion architectures. One thread looked at discrete diffusion for Hindi text and what a fair comparison with next-token models needs to account for, from tokenization to sampling cost.",
+    ],
+    links: [["My note on Hindi text diffusion", "/writing/text-diffusion-hindi"]],
   },
   {
     organization: "ORCA",
+    id: "orca",
     role: "Co-founder & CTO",
-    period: "Apr - Jul 2026",
-    href: "/projects/orca",
     description:
       "Built an Android agent that reached 11,000+ users before its technology was acquired.",
+    work: [
+      "I co-founded ORCA and built an Android agent that took requests through WhatsApp and Telegram and acted on them in apps. It reached more than 11,000 users before its technology was acquired.",
+      "After the acquisition, I worked on integrating the core technology into food-ordering flows in the JioHotstar ecosystem.",
+    ],
+    links: [["ORCA project", "/projects/orca"], ["What ORCA taught me", "/writing/orca-agents-that-act"]],
   },
   {
     organization: "CD Projekt RED",
     id: "cd-projekt-red",
     logo: "cdprojektred",
     role: "Machine Learning Intern",
-    period: "Feb - May 2026",
     description:
-      "Developed machine-learning infrastructure, neural networks, and reinforcement-learning systems for game events under performance constraints.",
+      "Built machine-learning infrastructure for in-game events and physics.",
+    work: [
+      "I built machine-learning infrastructure and developed neural networks and reinforcement-learning systems to control in-game events. The work focused on keeping game physics and player behavior stable within the game’s performance limits.",
+    ],
   },
   {
     organization: "ByteForge",
+    id: "byteforge",
     role: "Co-founder",
-    period: "Sep 2025 - Sep 2026",
-    href: "/projects/byteforge",
     description:
       "Built a physical AI and technology community that served approximately 4,500 members.",
+    work: [
+      "I co-founded ByteForge, a student community focused on physical AI and technology. We built a place for students to work on robotics, embedded systems, and applied AI together. The community grew to roughly 4,500 members and became affiliated with Hack Club.",
+    ],
+    links: [["ByteForge project", "/projects/byteforge"], ["The Execron 1.0 story", "/writing/byteforge-execron-1"]],
   },
   {
     organization: "Anduril",
     id: "anduril",
     logo: "anduril",
     role: "Firmware",
-    period: "Sep 2025 - Mar 2026",
     description:
       "Firmware collaboration.",
+    work: [
+      "I collaborated with a senior Anduril engineer on low-level firmware and hardware–software integration. The project’s implementation details are confidential.",
+    ],
   },
   {
     organization: "Prixx Robotics",
     id: "prixx-robotics",
     logo: "prixx",
     role: "Lead Driver & Engineer",
-    period: "Jan 2024 - Aug 2025",
-    href: "/projects/robowars",
     description:
       "Lead engineer and driver in combat robotics.",
+    work: [
+      "I worked as lead engineer and driver with Prixx Robotics. I helped design and build combat robots, then drove and supported them at events. Rudra is the 1.5 kg robot shown in my build archive.",
+    ],
+    links: [["Robowars project and photos", "/projects/robowars"], ["Team Prixx", "https://www.prixxworks.com/robowars"]],
   },
 ];
 
@@ -170,10 +186,6 @@ export const programs = [
     detail: "India and Paris",
   },
   {
-    title: "Entrepreneurs First",
-    detail: "Selected for Winter 2027 · declined",
-  },
-  {
     title: "SIIC, IIT Kanpur",
     detail: "Selected for incubation · declined",
   },
@@ -216,6 +228,14 @@ export const projects = [
     summary: "Lead engineer and driver at Prixx Robotics.",
     role: "Lead engineer and driver",
     tech: ["Robotics"],
+    sections: [
+      {
+        title: "Competition results",
+        body: [
+          "I won in the 8 kg class at IIT Bombay, the 30 kg class at IIT Kanpur, and the 1.5 kg class in Russia. I was the youngest winner in each of those classes. At Exuberance, our 8 kg robot beat a 20 kg robot.",
+        ],
+      },
+    ],
     gallery: [
       {
         src: "/story/prixx-rudra.webp",
@@ -517,6 +537,7 @@ export const posts = writingPosts;
 
 export const routeList = [
   "/", "/vivacity", "/projects", "/work", "/writing", "/orbit",
+  ...experiences.map((item) => `/work/${item.id}`),
   ...projects.map((project) => `/projects/${project.slug}`),
   ...posts.map((post) => `/writing/${post.slug}`),
 ];
@@ -526,17 +547,19 @@ export const privateRouteList = ["/admin"];
 export function routeMeta(path) {
   const project = projects.find((item) => path === `/projects/${item.slug}`);
   const post = posts.find((item) => path === `/writing/${item.slug}`);
+  const experience = experiences.find((item) => path === `/work/${item.id}`);
   const base = {
     "/": ["Tanish Anand | Vivacity co-founder and CTO", "Tanish Anand is the co-founder and CTO of Vivacity, which builds virtual labs for AI agents and robotics teams. Explore his projects, experience, and writing."],
     "/vivacity": ["Vivacity", "Register a robot, commit a prediction, and test it against simulation traces with Vivacity."],
     "/projects": ["Projects", "Robotics, community, and agent projects by Tanish Anand."],
-    "/work": ["Experiences", "Tanish Anand’s work and background in robotics, machine learning, and building Vivacity."],
+    "/work": ["Experiences", "Tanish Anand’s experience in robotics, machine learning, engineering, and research."],
     "/writing": ["Writing", "Essays, project notes, and the Bangalore diary."],
     "/orbit": ["Orbital sandbox", "An interactive two-body orbital simulation that runs in the browser."],
     "/admin": ["Writer desk", "A private editor for drafting and revising writing."],
   };
   const [title, description] = project ? [project.title, project.summary]
     : post ? [post.title, post.summary]
+    : experience ? [experience.organization, experience.description]
     : base[path] || ["Page not found", "This page could not be found."];
   return { title: path === "/" ? title : `${title} | Tanish Anand`, description };
 }
