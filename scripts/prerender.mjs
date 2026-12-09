@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createServer } from "vite";
+import { writingPosts } from "../src/content/writing.js";
 
 const server = await createServer({
   server: { middlewareMode: true },
@@ -67,7 +68,13 @@ try {
     );
   }
   const lastModified = "2026-12-01";
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routeList.map((path) => `\n  <url><loc>${site.url}${path === "/" ? "/" : path}</loc><lastmod>${lastModified}</lastmod></url>`).join("")}\n</urlset>\n`;
+  const writingUpdates = new Map(writingPosts.filter(({ dateISO }) => dateISO > lastModified)
+    .map(({ slug, dateISO }) => [`/writing/${slug}`, dateISO]));
+  const writingIndexModified = [...writingUpdates.values()].sort().at(-1) || lastModified;
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routeList.map((path) => {
+    const modified = path === "/writing" ? writingIndexModified : writingUpdates.get(path) || lastModified;
+    return `\n  <url><loc>${site.url}${path === "/" ? "/" : path}</loc><lastmod>${modified}</lastmod></url>`;
+  }).join("")}\n</urlset>\n`;
   await writeFile(resolve("dist/sitemap.xml"), sitemap);
   // Standalone preview hosts also preserve old links without JavaScript.
   const redirects = JSON.parse(await readFile("vercel.json", "utf8")).redirects;

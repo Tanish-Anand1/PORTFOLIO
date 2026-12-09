@@ -906,7 +906,11 @@ function Post({ post }) {
       <article className="article-body post-body">
         {post.body.map((paragraph, i) => (
           <p key={i}>
-            <CompanyText>{paragraph}</CompanyText>
+            <CompanyText>
+              {paragraph.split(/\*([^*\n]+)\*/).map((part, index) => (
+                index % 2 === 1 ? <em key={index}>{part}</em> : part
+              ))}
+            </CompanyText>
           </p>
         ))}
         {post.media?.images && (
